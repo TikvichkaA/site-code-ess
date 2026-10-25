@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning détaillé de la formation — H&S Tatouage & Perçage</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --border: #e2e8f0;
+            --bg-alt: #f7fafc;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Print button */
+        .print-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3);
+            transition: all 0.2s;
+        }
+        .print-btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+
+        /* Document A4 */
+        .document {
+            max-width: 210mm;
+            margin: 40px auto;
+            background: white;
+            padding: 2cm 2.5cm;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+        }
+
+        /* En-tête */
+        .doc-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .doc-title h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+        .doc-title .subtitle {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .doc-meta {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1.5rem;
+            justify-content: center;
+        }
+        .doc-meta strong { color: var(--text); }
+
+        /* Blocs jour */
+        .jour-block {
+            margin-bottom: 1.6rem;
+        }
+        .jour-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.65rem 1rem;
+            border-radius: 6px 6px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .jour-header .jour-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .jour-header .jour-total {
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.15);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+        thead tr {
+            background: #eaf2f8;
+        }
+        thead th {
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        thead th:last-child { text-align: right; }
+
+        tbody tr { border-bottom: 1px solid var(--border); }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr.pause-row { background: #f8fafc; color: var(--text-light); font-style: italic; }
+        tbody tr.dejeun-row { background: #f0f4f8; color: var(--text-light); font-style: italic; }
+
+        tbody td {
+            padding: 0.55rem 0.75rem;
+            vertical-align: top;
+        }
+        tbody td:first-child { white-space: nowrap; font-weight: 500; }
+        tbody td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
+
+        .unite-label { font-weight: 700; color: var(--primary); }
+        .unite-total { font-size: 0.78rem; color: var(--text-light); font-style: italic; }
+
+        .evaluation-block .jour-header {
+            background: #27ae60;
+        }
+
+        /* Récapitulatif */
+        .recap {
+            margin-top: 1.5rem;
+            background: #f0f4f8;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 6px 6px 0;
+            padding: 0.9rem 1rem;
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+        .recap p { margin-bottom: 0.3rem; }
+        .recap p:last-child { margin-bottom: 0; }
+        .recap strong { color: var(--text); }
+
+        /* Pied de page */
+        .doc-footer {
+            margin-top: 1.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        /* Print */
+        @media print {
+            body { background: white; font-size: 11pt; }
+            .print-controls { display: none; }
+            .document {
+                max-width: 100%;
+                margin: 0;
+                padding: 1.5cm 2cm;
+                box-shadow: none;
+            }
+            @page { size: A4; margin: 0; }
+            .jour-block { page-break-inside: avoid; }
+            .recap { page-break-inside: avoid; }
+            .jour-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            thead tr {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="print-controls no-print">
+    <button class="print-btn" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Exporter en PDF
+    </button>
+</div>
+
+<div class="document">
+
+    <div class="doc-title">
+        <h1>Planning détaillé de la formation</h1>
+        <p class="subtitle">Certification aux conditions d'hygiène et salubrité pour la réalisation des techniques de tatouage et du perçage corporel</p>
+    </div>
+
+    <div class="doc-meta">
+        <span>Organisme de formation : <strong>Bybloss</strong></span>
+        <span>Référence réglementaire : <strong>Arrêté du 5 mars 2024</strong></span>
+        <span>Durée totale : <strong>21 heures sur 3 jours + 1 matinée d'évaluation</strong></span>
+        <span>Dates de session : <strong>à compléter</strong></span>
+        <span>Lieu : <strong>à compléter</strong></span>
+        <span>Effectif maximum : <strong>12 personnes</strong></span>
+    </div>
+
+    <!-- ===================== JOUR 1 ===================== -->
+    <div class="jour-block">
+        <div class="jour-header">
+            <span class="jour-title">JOUR 1 — Cadre réglementaire &amp; biologie cutanée</span>
+            <span class="jour-total">7h00</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Horaire</th>
+                    <th>Contenu</th>
+                    <th>Durée</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>09h00 – 10h45</td>
+                    <td><span class="unite-label">Unité 1</span> (partie 1) — Connaissance et mise en œuvre de la réglementation relative au tatouage et au perçage corporel, aux produits de tatouage et aux bijoux de perçage corporel</td>
+                    <td>1h45</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>10h45 – 11h00</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>11h00 – 12h45</td>
+                    <td><span class="unite-label">Unité 1</span> (partie 2) — Vigilance relative aux produits de tatouage et recommandations existantes <span class="unite-total">(Unité 1 = 3h30 au total)</span></td>
+                    <td>1h45</td>
+                </tr>
+                <tr class="dejeun-row">
+                    <td>12h45 – 13h45</td>
+                    <td>Pause déjeuner</td>
+                    <td>1h00</td>
+                </tr>
+                <tr>
+                    <td>13h45 – 15h45</td>
+                    <td><span class="unite-label">Unité 2</span> — Généralités d'anatomie et de physiologie de la peau et des muqueuses, notamment la cicatrisation</td>
+                    <td>2h00</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>15h45 – 16h00</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>16h00 – 17h30</td>
+                    <td><span class="unite-label">Unité 3</span> — Connaissance des micro-organismes résidents et transitoires, de la flore cutanée et muqueuse</td>
+                    <td>1h30</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===================== JOUR 2 ===================== -->
+    <div class="jour-block">
+        <div class="jour-header">
+            <span class="jour-title">JOUR 2 — Risques infectieux, stérilisation &amp; sécurité</span>
+            <span class="jour-total">7h00</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Horaire</th>
+                    <th>Contenu</th>
+                    <th>Durée</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>09h00 – 11h00</td>
+                    <td><span class="unite-label">Unité 4</span> — Risques allergiques et infectieux, modes de contamination et précautions</td>
+                    <td>2h00</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>11h00 – 11h15</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>11h15 – 12h20</td>
+                    <td><span class="unite-label">Unité 5</span> (partie 1) — Stérilisation et désinfection du matériel, des instruments et des dispositifs</td>
+                    <td>1h05</td>
+                </tr>
+                <tr class="dejeun-row">
+                    <td>12h20 – 13h20</td>
+                    <td>Pause déjeuner</td>
+                    <td>1h00</td>
+                </tr>
+                <tr>
+                    <td>13h20 – 14h45</td>
+                    <td><span class="unite-label">Unité 5</span> (partie 2) — Enregistrement des procédures et traçabilité <span class="unite-total">(Unité 5 = 2h30 au total)</span></td>
+                    <td>1h25</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>14h45 – 15h00</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>15h00 – 16h15</td>
+                    <td><span class="unite-label">Unité 6</span> (partie 1) — Règles de protection du travailleur, gestion des accidents d'exposition au sang (AES)</td>
+                    <td>1h15</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>16h15 – 16h30</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>16h30 – 17h45</td>
+                    <td><span class="unite-label">Unité 6</span> (partie 2) — Vaccination <span class="unite-total">(Unité 6 = 2h30 au total)</span></td>
+                    <td>1h15</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===================== JOUR 3 ===================== -->
+    <div class="jour-block">
+        <div class="jour-header">
+            <span class="jour-title">JOUR 3 — Organisation, locaux &amp; mise en pratique</span>
+            <span class="jour-total">7h00</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Horaire</th>
+                    <th>Contenu</th>
+                    <th>Durée</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>09h00 – 11h00</td>
+                    <td><span class="unite-label">Unité 7</span> — Gestion des achats et du matériel, élimination des déchets</td>
+                    <td>2h00</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>11h00 – 11h15</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>11h15 – 12h45</td>
+                    <td><span class="unite-label">Unité 8</span> — Exigences réglementaires des locaux et du mobilier</td>
+                    <td>1h30</td>
+                </tr>
+                <tr class="dejeun-row">
+                    <td>12h45 – 13h45</td>
+                    <td>Pause déjeuner</td>
+                    <td>1h00</td>
+                </tr>
+                <tr>
+                    <td>13h45 – 15h15</td>
+                    <td><span class="unite-label">Unité 9</span> (PRATIQUE) (partie 1) — Préparation du poste, hygiène des mains, équipements de protection individuelle, champ stérile</td>
+                    <td>1h30</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>15h15 – 15h30</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>15h30 – 17h30</td>
+                    <td><span class="unite-label">Unité 9</span> (PRATIQUE) (partie 2) — Antisepsie cutanée, exercices de manipulation et mises en situation <span class="unite-total">(Unité 9 = 3h30 au total)</span></td>
+                    <td>2h00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===================== JOUR 4 ===================== -->
+    <div class="jour-block evaluation-block">
+        <div class="jour-header">
+            <span class="jour-title">JOUR 4 — Évaluation finale (matinée additionnelle)</span>
+            <span class="jour-total">3h30</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Horaire</th>
+                    <th>Contenu</th>
+                    <th>Durée</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>09h00 – 09h15</td>
+                    <td>Accueil et rappel des modalités d'évaluation</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>09h15 – 10h45</td>
+                    <td><strong>Évaluation écrite</strong> — Questionnaire à choix multiples (QCM) portant sur l'ensemble des unités du référentiel de compétences</td>
+                    <td>1h30</td>
+                </tr>
+                <tr class="pause-row">
+                    <td>10h45 – 11h00</td>
+                    <td>Pause</td>
+                    <td>0h15</td>
+                </tr>
+                <tr>
+                    <td>11h00 – 12h30</td>
+                    <td><strong>Évaluation pratique</strong> — Mise en situation professionnelle (grille d'évaluation pratique, Unité 9)</td>
+                    <td>1h30</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Récapitulatif -->
+    <div class="recap">
+        <p><strong>Récapitulatif :</strong> 17h30 de formation théorique (Unités 1 à 8) + 3h30 de formation pratique (Unité 9) = <strong>21h</strong> conformément à l'article 1 de l'arrêté du 5 mars 2024, réparties sur 3 jours avec des pauses régulières (aucune séquence continue supérieure à 2h). L'évaluation finale (écrit + mise en situation) est organisée sur une 4<sup>e</sup> matinée, en complément des 21h de formation, conformément à la demande de l'ARS PACA.</p>
+        <p style="margin-top:0.5rem;">Les horaires et l'ordre des pauses peuvent être ajustés selon les contraintes de la salle et des stagiaires ; l'ordre des unités et leur durée respective sont fixés par le référentiel réglementaire.</p>
+    </div>
+
+    <div class="doc-footer">
+        Bybloss — Formation Hygiène &amp; Salubrité — Conforme à l'arrêté du 5 mars 2024
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -139,18 +139,16 @@
     }
 
     /* En-tête/pied de page impression */
+    /* Marge @page à 0 pour supprimer les en-têtes/pieds de page
+       auto-injectés par le navigateur (URL, date, titre, numéro de page) */
     @page {
         size: A4;
-        margin: 2cm 2.5cm;
-    }
-
-    @page :first {
         margin: 0;
     }
 
-    /* Numérotation des pages (si supporté) */
+    /* Marges de contenu recréées en padding (répété sur chaque page imprimée) */
     .support-content {
-        padding: 0 !important;
+        padding: 2cm 2.5cm !important;
     }
 
     /* Badges */
