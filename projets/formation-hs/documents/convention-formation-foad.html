@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convention de formation — Hygiène &amp; Salubrité (FOAD)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --bg-alt: #f7fafc;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 15px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .print-controls {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; gap: 10px; flex-direction: column; align-items: flex-end;
+        }
+        .print-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: var(--primary); color: white;
+            border: none; border-radius: 50px; font-family: inherit;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3); transition: all 0.3s;
+        }
+        .print-btn:hover { background: #2980b9; transform: translateY(-2px); }
+
+        .document {
+            max-width: 850px; margin: 30px auto; background: white;
+            border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .page { padding: 55px 65px; }
+
+        .doc-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 25px; margin-bottom: 35px;
+        }
+        .doc-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; color: var(--primary); margin-bottom: 6px;
+        }
+        .doc-subtitle { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.5px; }
+        .doc-ref { margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
+
+        .parties {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+            margin-bottom: 35px;
+        }
+        .party-block {
+            padding: 18px 20px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--bg-alt);
+        }
+        .party-block.of { border-color: var(--primary); }
+        .party-label {
+            font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--text-muted); font-weight: 600; margin-bottom: 6px;
+        }
+        .party-name { font-weight: 700; font-size: 0.95rem; color: var(--primary); margin-bottom: 4px; }
+        .party-details { font-size: 0.78rem; color: var(--text-light); line-height: 1.7; }
+
+        .article { margin-bottom: 28px; }
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem; color: var(--primary);
+            margin-bottom: 10px; padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        .article-body { font-size: 0.85rem; color: var(--text-light); line-height: 1.8; }
+        .article-body p { margin-bottom: 8px; }
+        .article-body ul { margin: 8px 0 8px 20px; }
+        .article-body ul li { margin-bottom: 4px; }
+        .article-body table {
+            width: 100%; border-collapse: collapse; margin: 10px 0;
+            font-size: 0.82rem;
+        }
+        .article-body table th {
+            background: var(--primary); color: white;
+            padding: 8px 12px; text-align: left; font-weight: 600;
+        }
+        .article-body table td {
+            padding: 8px 12px; border-bottom: 1px solid var(--border);
+        }
+        .article-body table tr:last-child td { border-bottom: none; }
+
+        .highlight-block {
+            background: #eaf2f8; border-left: 4px solid var(--primary);
+            padding: 14px 18px; border-radius: 0 6px 6px 0;
+            font-size: 0.83rem; color: var(--text-light);
+            margin: 12px 0;
+        }
+
+        .fill-in {
+            color: var(--primary);
+            font-style: italic;
+            font-weight: 500;
+            border-bottom: 1px dashed var(--primary);
+        }
+
+        .signature-block {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+            margin-top: 45px; padding-top: 30px;
+            border-top: 2px solid var(--border);
+        }
+        .sig-party {
+            padding: 20px; border: 1px solid var(--border);
+            border-radius: 8px; min-height: 150px;
+        }
+        .sig-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+        .sig-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+        .sig-hint { font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+
+        @media print {
+            html { font-size: 12px; }
+            body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-controls { display: none !important; }
+            .document { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+            .page { padding: 30px 40px; }
+            @page { size: A4; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-controls">
+        <button class="print-btn" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Exporter en PDF
+        </button>
+    </div>
+
+    <div class="document">
+        <div class="page">
+
+            <div class="doc-header">
+                <div class="doc-title">Convention de formation professionnelle</div>
+                <div class="doc-subtitle">Hygiène &amp; Salubrité — Tatouage et Perçage corporel — Formation ouverte et à distance (FOAD)</div>
+                <div class="doc-ref">Réf. : <span class="fill-in">[N° convention]</span> &nbsp;·&nbsp; Fait en deux exemplaires originaux</div>
+            </div>
+
+            <div class="parties">
+                <div class="party-block of">
+                    <div class="party-label">L'organisme de formation</div>
+                    <div class="party-name">CKIDE</div>
+                    <div class="party-details">
+                        Représenté par Karim Bekrar<br>
+                        15 impasse Sangu — 13016 Marseille<br>
+                        N° de déclaration d'activité : <span class="fill-in">[XXXXXXXXXX]</span><br>
+                        karim.bekrar@gmail.com
+                    </div>
+                </div>
+                <div class="party-block">
+                    <div class="party-label">Le stagiaire</div>
+                    <div class="party-name"><span class="fill-in">[NOM Prénom]</span></div>
+                    <div class="party-details">
+                        Né(e) le : <span class="fill-in">[JJ/MM/AAAA]</span><br>
+                        Adresse : <span class="fill-in">[Adresse complète]</span><br>
+                        Email : <span class="fill-in">[email@domaine.fr]</span><br>
+                        Tél. : <span class="fill-in">[06 XX XX XX XX]</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 1 — Objet de la convention</div>
+                <div class="article-body">
+                    <p>La présente convention est établie en application des articles L. 6353-1 et suivants du Code du travail. Elle a pour objet de définir les modalités d'organisation et de réalisation de la formation professionnelle continue suivante :</p>
+                    <div class="highlight-block">
+                        <strong>Intitulé :</strong> Formation Hygiène et Salubrité pour les professionnels du tatouage et du perçage corporel<br>
+                        <strong>Référence réglementaire :</strong> Arrêté du 5 mars 2024 (et ses modificatifs)<br>
+                        <strong>Type de parcours :</strong> Formation ouverte et à distance (FOAD) hybride — e-learning asynchrone + session présentielle
+                    </div>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 2 — Programme et organisation de la formation</div>
+                <div class="article-body">
+                    <p>La formation est organisée selon le programme conforme à l'arrêté du 5 mars 2024, couvrant 9 modules thématiques :</p>
+                    <table>
+                        <thead><tr><th>Module</th><th>Thème</th><th>Durée</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Réglementation tatouage &amp; perçage</td><td>~1h30</td></tr>
+                            <tr><td>2</td><td>Anatomie &amp; physiologie</td><td>~1h30</td></tr>
+                            <tr><td>3</td><td>Micro-organismes &amp; infections</td><td>~1h30</td></tr>
+                            <tr><td>4</td><td>Risques &amp; prévention</td><td>~1h30</td></tr>
+                            <tr><td>5</td><td>Stérilisation &amp; désinfection</td><td>~1h30</td></tr>
+                            <tr><td>6</td><td>Protection individuelle</td><td>~1h30</td></tr>
+                            <tr><td>7</td><td>Achats, traçabilité &amp; déchets</td><td>~1h30</td></tr>
+                            <tr><td>8</td><td>Locaux &amp; équipements</td><td>~1h30</td></tr>
+                            <tr><td>9</td><td>Asepsie — mise en pratique</td><td>~1h30</td></tr>
+                        </tbody>
+                    </table>
+                    <p>La durée totale de la formation est de <strong>21 heures minimum</strong>, réparties comme suit :</p>
+                    <ul>
+                        <li><strong>14 heures</strong> — e-learning asynchrone (modules 1 à 9, en autonomie sur la plateforme)</li>
+                        <li><strong>7 heures</strong> — session présentielle obligatoire (mise en pratique et évaluation finale)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 3 — Modalités FOAD</div>
+                <div class="article-body">
+                    <p>La partie e-learning de la formation est dispensée via la plateforme <strong>Digiforma</strong>. Le stagiaire accède aux modules depuis tout équipement disposant d'un navigateur web et d'une connexion internet (voir Guide technique apprenant joint).</p>
+                    <p>L'accès à la plateforme est ouvert du <span class="fill-in">[JJ/MM/AAAA]</span> au <span class="fill-in">[JJ/MM/AAAA]</span>. Le stagiaire organise librement son rythme d'apprentissage dans ce délai.</p>
+                    <p>Un accompagnement pédagogique est assuré par l'organisme de formation :</p>
+                    <ul>
+                        <li>Réponses aux questions par email sous 48 heures ouvrées</li>
+                        <li>Support technique pour l'accès à la plateforme</li>
+                        <li>Suivi automatique de la progression (taux de complétion, scores aux quiz)</li>
+                    </ul>
+                    <div class="highlight-block">
+                        La participation à la session présentielle est <strong>obligatoire</strong> pour l'obtention de l'attestation de formation. La date, l'horaire et le lieu de la session présentielle sont communiqués séparément par l'organisme.
+                    </div>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 4 — Dates et lieu de la formation</div>
+                <div class="article-body">
+                    <ul>
+                        <li><strong>Accès e-learning :</strong> du <span class="fill-in">[JJ/MM/AAAA]</span> au <span class="fill-in">[JJ/MM/AAAA]</span></li>
+                        <li><strong>Session présentielle :</strong> le <span class="fill-in">[JJ/MM/AAAA]</span> de <span class="fill-in">[HH:MM]</span> à <span class="fill-in">[HH:MM]</span></li>
+                        <li><strong>Lieu de la session présentielle :</strong> <span class="fill-in">[Adresse complète]</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 5 — Niveau requis à l'entrée</div>
+                <div class="article-body">
+                    <p>La formation est accessible à toute personne exerçant ou souhaitant exercer une activité de tatouage ou de perçage corporel. Aucun prérequis académique particulier n'est requis. Le stagiaire doit disposer des compétences numériques de base (navigation web, consultation d'email).</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 6 — Évaluation</div>
+                <div class="article-body">
+                    <p>L'évaluation des acquis est réalisée à deux niveaux :</p>
+                    <ul>
+                        <li><strong>En ligne :</strong> quiz de validation à l'issue de chaque module (seuil de réussite : 70 %). Les quiz peuvent être recommencés.</li>
+                        <li><strong>En présentiel :</strong> évaluation pratique et/ou QCM final lors de la session présentielle.</li>
+                    </ul>
+                    <p>Une attestation de formation conforme à l'arrêté du 5 mars 2024 est délivrée au stagiaire ayant suivi l'intégralité des modules et participé à la session présentielle.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 7 — Prix et modalités de règlement</div>
+                <div class="article-body">
+                    <p>Le prix de la formation est fixé à <strong><span class="fill-in">[XXX €]</span> TTC</strong> par stagiaire.</p>
+                    <p>Modalités de règlement : <span class="fill-in">[virement / chèque / OPCO / CPF]</span></p>
+                    <p>En cas de financement par un organisme tiers (OPCO, CPF, Pôle Emploi), le stagiaire s'engage à fournir tous les documents nécessaires à la prise en charge avant le début de la formation.</p>
+                    <p>En cas d'abandon en cours de formation sans motif légitime, l'organisme de formation se réserve le droit de facturer les heures réalisées au prorata de la durée totale.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 8 — Obligations du stagiaire</div>
+                <div class="article-body">
+                    <ul>
+                        <li>Suivre l'intégralité des modules e-learning dans le délai imparti</li>
+                        <li>Participer à la session présentielle aux date et lieu convenus</li>
+                        <li>Informer l'organisme de toute difficulté d'accès à la plateforme dans les meilleurs délais</li>
+                        <li>Respecter le règlement intérieur et les règles d'usage de la plateforme</li>
+                        <li>Ne pas diffuser les contenus pédagogiques à des tiers (droits réservés)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 9 — Obligations de l'organisme de formation</div>
+                <div class="article-body">
+                    <ul>
+                        <li>Mettre à disposition la plateforme e-learning dans les délais convenus</li>
+                        <li>Assurer la disponibilité des contenus pendant toute la durée d'accès</li>
+                        <li>Répondre aux demandes d'assistance pédagogique sous 48 heures ouvrées</li>
+                        <li>Délivrer l'attestation de formation à l'issue de la formation complète</li>
+                        <li>Émettre une facture ou attestation de paiement pour les frais engagés</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 10 — Droit de rétractation et résiliation</div>
+                <div class="article-body">
+                    <p>Conformément à l'article L. 6353-5 du Code du travail, le stagiaire peut se rétracter par lettre recommandée avec AR dans un délai de <strong>10 jours</strong> à compter de la signature de la présente convention, sans qu'aucun paiement ne puisse lui être réclamé.</p>
+                    <p>Passé ce délai, en cas d'abandon avant le début de la formation, les frais d'inscription sont dus dans leur intégralité. En cas d'abandon en cours de formation pour cause de force majeure reconnue, les sommes dues correspondent aux heures de formation effectivement réalisées.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 11 — Protection des données personnelles</div>
+                <div class="article-body">
+                    <p>Les données personnelles du stagiaire collectées dans le cadre de cette convention sont utilisées exclusivement pour la gestion administrative et pédagogique de la formation, conformément au RGPD (règlement UE 2016/679). Elles ne sont pas transmises à des tiers sans accord préalable. Le stagiaire dispose d'un droit d'accès, de rectification et de suppression de ses données.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 12 — Litiges</div>
+                <div class="article-body">
+                    <p>En cas de différend relatif à l'exécution de la présente convention, les parties s'engagent à rechercher une solution amiable avant tout recours judiciaire. À défaut d'accord, le litige sera porté devant les tribunaux compétents du ressort du siège de l'organisme de formation.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-body">
+                    <p>Fait à <span class="fill-in">[Ville]</span>, le <span class="fill-in">[JJ/MM/AAAA]</span></p>
+                </div>
+            </div>
+
+            <div class="signature-block">
+                <div class="sig-party">
+                    <div class="sig-label">L'organisme de formation</div>
+                    <div class="sig-name">CKIDE — Karim Bekrar</div>
+                    <div class="sig-hint">Signature précédée de la mention « Lu et approuvé »</div>
+                </div>
+                <div class="sig-party">
+                    <div class="sig-label">Le stagiaire</div>
+                    <div class="sig-name"><span class="fill-in">[NOM Prénom]</span></div>
+                    <div class="sig-hint">Signature précédée de la mention « Lu et approuvé »</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

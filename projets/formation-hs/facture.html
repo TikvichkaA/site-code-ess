@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a5276">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <title>Facture N°2026-0402 — Plateforme Formation Hygiène & Salubrité</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --accent: #27ae60;
+            --accent-light: #2ecc71;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --bg-warm: #faf8f5;
+            --border: #e2e8f0;
+            --border-light: #edf2f7;
+            --success: #27ae60;
+            --radius: 8px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 15px; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Print Controls */
+        .print-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3);
+            transition: all 0.3s ease;
+        }
+        .print-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26,82,118,0.4);
+        }
+        .print-btn svg { width: 18px; height: 18px; }
+        .print-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Document */
+        .document {
+            max-width: 900px;
+            margin: 30px auto;
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .page { padding: 50px 60px; }
+
+        /* Header */
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--primary);
+        }
+        .company-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .company-tagline {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .company-details { font-size: 0.78rem; color: var(--text-light); line-height: 1.7; }
+        .doc-meta { text-align: right; }
+        .doc-type {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+        .doc-number { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+        .doc-dates { font-size: 0.78rem; color: var(--text-light); line-height: 1.8; }
+
+        /* Acquittee badge */
+        .badge-acquittee {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 18px;
+            background: var(--success);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+        }
+
+        /* Parties */
+        .parties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        .party-block {
+            padding: 20px;
+            border-radius: var(--radius);
+            background: var(--bg-alt);
+            border: 1px solid var(--border-light);
+        }
+        .party-block.client { background: var(--bg-warm); border-color: var(--primary); border-width: 1px; }
+        .party-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .party-name { font-weight: 700; font-size: 1rem; margin-bottom: 6px; color: var(--primary); }
+        .party-details { font-size: 0.8rem; color: var(--text-light); line-height: 1.7; }
+
+        /* Context */
+        .context-block {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 20px 25px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin-bottom: 35px;
+            font-size: 0.88rem;
+            color: var(--text-light);
+        }
+
+        /* Section titles */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            margin-top: 35px;
+        }
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Pricing table */
+        .pricing-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        .pricing-table thead th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            text-align: left;
+        }
+        .pricing-table tbody td {
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+        .pricing-table tbody tr:hover { background: var(--bg-alt); }
+        .phase-label {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .task-name { font-weight: 500; }
+        .task-detail { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        /* Total row */
+        .total-row td {
+            background: var(--bg-alt);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 14px 16px;
+            border-top: 2px solid var(--primary);
+        }
+        .total-amount {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* Payment info */
+        .payment-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+        .payment-card {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+        .payment-card h4 {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .payment-card p, .payment-card ul {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .payment-card ul { list-style: none; }
+        .payment-card li {
+            padding: 2px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        .payment-card li::before {
+            content: '\2713';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Conditions */
+        .conditions {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-light);
+        }
+        .conditions h4 {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .conditions h4:first-child { margin-top: 0; }
+
+        /* Mentions legales */
+        .mentions-legales {
+            margin-top: 35px;
+            padding: 15px 20px;
+            background: var(--bg-alt);
+            border-radius: var(--radius);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .back-link:hover { color: var(--primary-light); }
+
+        /* Print */
+        @media print {
+            html { font-size: 13px; }
+            body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-controls, .back-link { display: none !important; }
+            .document { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+            .page { padding: 30px 40px; }
+            @page { size: A4; margin: 10mm; }
+        }
+        @media screen and (max-width: 768px) {
+            .document { margin: 10px; }
+            .page { padding: 25px 20px; }
+            .doc-header { flex-direction: column; gap: 20px; }
+            .doc-meta { text-align: left; }
+            .parties { grid-template-columns: 1fr; }
+            .payment-block { grid-template-columns: 1fr; }
+            .print-controls { top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-controls">
+        <button class="print-btn" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7"/>
+                <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Exporter en PDF
+        </button>
+        <span class="print-hint">Ctrl+P puis "Enregistrer en PDF"</span>
+    </div>
+
+    <div class="document">
+        <div class="page">
+            <a href="index.html" class="back-link">&larr; Retour au projet</a>
+
+            <!-- Header -->
+            <div class="doc-header">
+                <div class="company-info">
+                    <div class="company-name">PINGLIER EMMANUEL</div>
+                    <div class="company-tagline">Conseil en automatisation, gestion des données & développement informatique</div>
+                    <div class="company-details">
+                        39 rue Marceau, 94200 Ivry-sur-Seine<br>
+                        SIRET : 942 385 311 00017<br>
+                        Tél. : 06 28 13 48 36 — Email : contact@unjouruneapp.com<br>
+                        TVA intracommunautaire : FR56942385311
+                    </div>
+                </div>
+                <div class="doc-meta">
+                    <div class="doc-type">FACTURE</div>
+                    <div class="doc-number">N° FAC-2026-0402-001</div>
+                    <div class="doc-dates">
+                        <strong>Date d'émission :</strong> 2 avril 2026<br>
+                        <strong>Date de prestation :</strong> Fév. — Mars 2026<br>
+                        <strong>Devis de référence :</strong> N° 2026-0213-001
+                    </div>
+                    <div class="badge-acquittee">Acquittée</div>
+                </div>
+            </div>
+
+            <!-- Parties -->
+            <div class="parties">
+                <div class="party-block">
+                    <div class="party-label">Prestataire</div>
+                    <div class="party-name">PINGLIER EMMANUEL</div>
+                    <div class="party-details">
+                        39 rue Marceau<br>
+                        94200 Ivry-sur-Seine<br>
+                        Contact : Emmanuel Pinglier<br>
+                        contact@unjouruneapp.com — 06 28 13 48 36
+                    </div>
+                </div>
+                <div class="party-block client">
+                    <div class="party-label">Client</div>
+                    <div class="party-name">CKIDE</div>
+                    <div class="party-details">
+                        15 impasse Sangu<br>
+                        13016 Marseille
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objet -->
+            <div class="context-block">
+                <p>
+                    <strong>Objet :</strong> Création d'une plateforme de formation numérique pour la certification « Hygiène & Salubrité — Tatouage et Perçage corporel » (arrêté du 5 mars 2024 modifié). La plateforme comprend un support théorique conforme pour le dépôt ARS et une version interactive pour les apprenants, avec quiz, suivi de progression et études de cas. Le contenu couvre les 9 unités d'enseignement conformément à l'arrêté du 5 mars 2024.
+                </p>
+            </div>
+
+            <!-- Détail des prestations -->
+            <div class="section-title">
+                <div class="section-icon">1</div>
+                <h2>Détail des prestations</h2>
+            </div>
+
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th style="width:55%">Désignation</th>
+                        <th class="text-center" style="width:15%">Forfait</th>
+                        <th class="text-right" style="width:15%">Montant HT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="phase-label">Phase 1 — Fondations</span>
+                            <span class="task-name">Architecture, configuration, design system</span>
+                            <div class="task-detail">Structure des fichiers, config.json ARS (multi-région), CSS commun (variables, composants, responsive), navigation, page d'accueil</div>
+                        </td>
+                        <td class="text-center">Forfait</td>
+                        <td class="text-right">100 €</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="phase-label">Phase 2 — Support théorique</span>
+                            <span class="task-name">Document complet imprimable (9 unités + annexes)</span>
+                            <div class="task-detail">Page de garde, sommaire, 9 unités avec contenu réglementaire complet, annexes (textes, normes, glossaire, ressources). Contenu conforme aux 9 unités d'enseignement de l'arrêté du 5 mars 2024</div>
+                        </td>
+                        <td class="text-center">Forfait</td>
+                        <td class="text-right">350 €</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="phase-label">Phase 3 — Moteur quiz & progression</span>
+                            <span class="task-name">90 questions QCM + suivi localStorage</span>
+                            <div class="task-detail">Moteur QCM réutilisable (10 questions/module, feedback, scoring), suivi de progression (tableau de bord, statut par module), fiches mémo</div>
+                        </td>
+                        <td class="text-center">Forfait</td>
+                        <td class="text-right">130 €</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="phase-label">Phase 4 — Plateforme interactive</span>
+                            <span class="task-name">9 modules interactifs + tableau de bord</span>
+                            <div class="task-detail">9 modules avec contenu pédagogique synthétisé, études de cas interactives, quiz intégrés, navigation sidebar/mobile, responsive design</div>
+                        </td>
+                        <td class="text-center">Forfait</td>
+                        <td class="text-right">320 €</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="phase-label">Phase 5 — Finalisation</span>
+                            <span class="task-name">Tests, ajustements, déploiement</span>
+                            <div class="task-detail">Tests cross-browser, responsive mobile, impression PDF A4, déploiement Netlify, ajustements post-livraison</div>
+                        </td>
+                        <td class="text-center">Forfait</td>
+                        <td class="text-right">100 €</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2"><strong>TOTAL HT</strong></td>
+                        <td class="text-right"><span class="total-amount">1 000 €</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="font-size:0.82rem">TVA (20%)</td>
+                        <td class="text-right" style="font-size:0.82rem">200 €</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2"><strong>TOTAL TTC</strong></td>
+                        <td class="text-right"><span class="total-amount">1 200 €</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Règlement -->
+            <div class="section-title">
+                <div class="section-icon">2</div>
+                <h2>Règlement</h2>
+            </div>
+
+            <div class="payment-block">
+                <div class="payment-card">
+                    <h4>Paiement reçu</h4>
+                    <ul>
+                        <li>Montant réglé : 1 200 € TTC</li>
+                        <li>Date de règlement : 2 avril 2026</li>
+                        <li>Mode de paiement : Virement bancaire</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Conditions -->
+            <div class="conditions">
+                <h4>Propriété intellectuelle</h4>
+                <p>
+                    Le code source et le contenu pédagogique sont cédés en pleine propriété au client à réception du solde. Le client est libre de modifier, adapter et réutiliser l'ensemble des livrables sans restriction.
+                </p>
+
+                <h4>Garantie</h4>
+                <p>
+                    Corrections de bugs et ajustements mineurs inclus pendant 30 jours après la livraison. Au-delà, les modifications sont facturées au tarif horaire de 70 € HT/h.
+                </p>
+            </div>
+
+            <!-- Mentions légales obligatoires -->
+            <div class="mentions-legales">
+                <strong>Mentions légales :</strong>
+                En cas de retard de paiement, une pénalité égale à 3 fois le taux d'intérêt légal sera exigible (art. L.441-10 du Code de commerce).
+                Une indemnité forfaitaire de 40 € pour frais de recouvrement sera due de plein droit (art. D.441-5 du Code de commerce).
+                Pas d'escompte en cas de paiement anticipé.
+                <br>
+                PINGLIER EMMANUEL — EI — SIRET : 942 385 311 00017 — TVA : FR56942385311
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.document').style.opacity = '0';
+        document.querySelector('.document').style.transform = 'translateY(20px)';
+        document.querySelector('.document').style.transition = 'all 0.6s ease';
+        setTimeout(() => {
+            document.querySelector('.document').style.opacity = '1';
+            document.querySelector('.document').style.transform = 'translateY(0)';
+        }, 100);
+    </script>
+    <script src="js/pwa-register.js"></script>
+</body>
+</html>

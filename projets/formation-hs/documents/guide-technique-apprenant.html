@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide technique apprenant — CKIDE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --accent: #27ae60;
+            --warning: #e67e22;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --bg-alt: #f7fafc;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 15px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .print-controls {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; gap: 10px; flex-direction: column; align-items: flex-end;
+        }
+        .print-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: var(--primary); color: white;
+            border: none; border-radius: 50px; font-family: inherit;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3); transition: all 0.3s;
+        }
+        .print-btn:hover { background: #2980b9; transform: translateY(-2px); }
+
+        .document {
+            max-width: 850px; margin: 30px auto; background: white;
+            border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .page { padding: 55px 65px; }
+
+        .doc-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 25px; margin-bottom: 35px;
+        }
+        .doc-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; color: var(--primary); margin-bottom: 6px;
+        }
+        .doc-subtitle { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.5px; }
+        .doc-intro {
+            margin-top: 14px; font-size: 0.85rem; color: var(--text-light);
+            background: var(--bg-alt); padding: 14px 18px; border-radius: 8px;
+        }
+
+        .section { margin-bottom: 38px; }
+        .section-title {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 18px;
+        }
+        .section-num {
+            width: 32px; height: 32px; background: var(--primary); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+        }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; color: var(--primary);
+        }
+
+        .req-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+            margin-bottom: 16px;
+        }
+        .req-card {
+            padding: 16px 18px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--bg-alt);
+        }
+        .req-card-title {
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--text-muted); font-weight: 600; margin-bottom: 8px;
+        }
+        .req-card ul { list-style: none; }
+        .req-card li {
+            font-size: 0.82rem; color: var(--text-light);
+            padding: 3px 0 3px 18px; position: relative;
+        }
+        .req-card li::before {
+            content: '\2713'; position: absolute; left: 0;
+            color: var(--accent); font-weight: 700;
+        }
+        .req-card li.warn::before { content: '\26A0'; color: var(--warning); }
+
+        .steps { list-style: none; counter-reset: steps; }
+        .steps li {
+            counter-increment: steps;
+            display: flex; gap: 16px; margin-bottom: 16px;
+            align-items: flex-start;
+        }
+        .step-num {
+            width: 28px; height: 28px; background: var(--primary); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+        }
+        .step-content { font-size: 0.85rem; color: var(--text-light); flex: 1; }
+        .step-content strong { color: var(--text); display: block; margin-bottom: 2px; }
+        .step-content code {
+            background: var(--bg-alt); padding: 2px 6px; border-radius: 4px;
+            font-family: 'Courier New', monospace; font-size: 0.82rem;
+            border: 1px solid var(--border); color: var(--primary);
+        }
+
+        .faq { }
+        .faq-item { margin-bottom: 16px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .faq-q {
+            padding: 12px 16px; background: var(--bg-alt);
+            font-size: 0.85rem; font-weight: 600; color: var(--primary);
+        }
+        .faq-a {
+            padding: 12px 16px;
+            font-size: 0.83rem; color: var(--text-light); line-height: 1.7;
+        }
+
+        .contact-box {
+            background: #eaf2f8; border-left: 4px solid var(--primary);
+            padding: 20px 24px; border-radius: 0 8px 8px 0; margin-top: 10px;
+        }
+        .contact-box h3 {
+            font-size: 0.9rem; color: var(--primary); margin-bottom: 10px;
+        }
+        .contact-row {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.83rem; color: var(--text-light); margin-bottom: 6px;
+        }
+        .contact-label {
+            font-weight: 600; color: var(--text); min-width: 60px;
+        }
+
+        .checklist {
+            background: var(--bg-alt); border-radius: 8px; padding: 18px 22px;
+        }
+        .checklist-title {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 700; color: var(--primary); margin-bottom: 12px;
+        }
+        .checklist ul { list-style: none; }
+        .checklist li {
+            font-size: 0.83rem; color: var(--text-light);
+            padding: 5px 0 5px 28px; position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist li::before {
+            content: '\25A1'; position: absolute; left: 0;
+            color: var(--primary); font-size: 1rem;
+        }
+
+        .fill-in {
+            color: var(--primary); font-style: italic; font-weight: 500;
+            border-bottom: 1px dashed var(--primary);
+        }
+
+        @media print {
+            html { font-size: 12px; }
+            body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-controls { display: none !important; }
+            .document { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+            .page { padding: 30px 40px; }
+            @page { size: A4; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-controls">
+        <button class="print-btn" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Exporter en PDF
+        </button>
+    </div>
+
+    <div class="document">
+        <div class="page">
+
+            <div class="doc-header">
+                <div class="doc-title">Guide technique apprenant</div>
+                <div class="doc-subtitle">Formation Hygiène &amp; Salubrité — Tatouage et Perçage corporel — CKIDE</div>
+                <div class="doc-intro">
+                    Ce guide vous accompagne pour accéder à votre formation en ligne et en tirer le meilleur parti. Lisez-le avant votre première connexion à la plateforme. En cas de difficulté non couverte ici, contactez le support (coordonnées en fin de document).
+                </div>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-num">1</div>
+                    <h2>Prérequis techniques</h2>
+                </div>
+                <div class="req-grid">
+                    <div class="req-card">
+                        <div class="req-card-title">Matériel</div>
+                        <ul>
+                            <li>Ordinateur (PC ou Mac) recommandé</li>
+                            <li>Tablette acceptée (iPad, Android)</li>
+                            <li>Smartphone déconseillé (affichage réduit)</li>
+                            <li>Haut-parleurs ou casque</li>
+                        </ul>
+                    </div>
+                    <div class="req-card">
+                        <div class="req-card-title">Connexion internet</div>
+                        <ul>
+                            <li>Débit minimum : 2 Mbps</li>
+                            <li>Connexion stable recommandée</li>
+                            <li>Wi-Fi ou filaire (pas de 3G)</li>
+                            <li class="warn">Connexion mobile instable déconseillée</li>
+                        </ul>
+                    </div>
+                    <div class="req-card">
+                        <div class="req-card-title">Navigateur (versions récentes)</div>
+                        <ul>
+                            <li>Google Chrome — recommandé</li>
+                            <li>Mozilla Firefox</li>
+                            <li>Microsoft Edge</li>
+                            <li>Safari (Mac / iPad)</li>
+                        </ul>
+                    </div>
+                    <div class="req-card">
+                        <div class="req-card-title">Configuration navigateur</div>
+                        <ul>
+                            <li>JavaScript activé (par défaut)</li>
+                            <li>Cookies autorisés pour le site</li>
+                            <li>Pop-ups autorisés pour Digiforma</li>
+                            <li class="warn">Internet Explorer non supporté</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-num">2</div>
+                    <h2>Première connexion à la plateforme</h2>
+                </div>
+                <ul class="steps">
+                    <li>
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <strong>Réception de votre invitation</strong>
+                            Vous recevez un email de la part de Digiforma (expéditeur : <code>noreply@digiforma.com</code>) contenant votre lien d'activation. Vérifiez vos spams si vous ne le trouvez pas dans votre boîte principale.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <strong>Création de votre mot de passe</strong>
+                            Cliquez sur le lien d'activation. Vous êtes invité à créer un mot de passe personnel. Choisissez un mot de passe sécurisé (au moins 8 caractères, avec majuscule et chiffre).
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <strong>Connexion à votre espace apprenant</strong>
+                            Rendez-vous sur <code><span class="fill-in">[URL de la plateforme CKIDE]</span></code>. Entrez votre email et votre mot de passe. Vous accédez à votre tableau de bord personnel.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <strong>Accès à votre formation</strong>
+                            Dans votre tableau de bord, cliquez sur la formation <strong>« Hygiène et Salubrité »</strong>. Vous voyez la liste des 9 modules disponibles. Commencez par le <strong>Module 1 — Réglementation</strong>.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-num">3</div>
+                    <h2>Navigation dans les modules</h2>
+                </div>
+                <ul class="steps">
+                    <li>
+                        <div class="step-num">A</div>
+                        <div class="step-content">
+                            <strong>Lecture du contenu</strong>
+                            Chaque module contient des sections à lire. Faites défiler la page pour avancer dans le contenu. Votre progression est enregistrée automatiquement — vous pouvez vous déconnecter et reprendre là où vous en étiez.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">B</div>
+                        <div class="step-content">
+                            <strong>Quiz de validation</strong>
+                            En fin de module, un quiz de 20 questions vous est proposé. Répondez à toutes les questions puis cliquez sur <strong>« Valider »</strong>. Le seuil de réussite est de <strong>70 %</strong> (14 bonnes réponses sur 20). En cas d'échec, vous pouvez recommencer autant de fois que nécessaire.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">C</div>
+                        <div class="step-content">
+                            <strong>Suivi de votre progression</strong>
+                            Depuis votre tableau de bord, vous pouvez consulter à tout moment votre taux de complétion global et vos scores par module. Les modules validés sont indiqués par une coche verte.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">D</div>
+                        <div class="step-content">
+                            <strong>Rythme recommandé</strong>
+                            Prévoyez environ <strong>1h30 par module</strong> (lecture + quiz). La formation complète représente environ 14 heures. Nous recommandons de ne pas dépasser 2 modules par jour pour une meilleure mémorisation.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-num">4</div>
+                    <h2>Problèmes courants et solutions</h2>
+                </div>
+                <div class="faq">
+                    <div class="faq-item">
+                        <div class="faq-q">Je n'ai pas reçu l'email d'activation</div>
+                        <div class="faq-a">Vérifiez votre dossier <strong>Spams / Courrier indésirable</strong>. L'expéditeur est <code>noreply@digiforma.com</code>. Si l'email est absent après 30 minutes, contactez le support CKIDE (voir section 5).</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">La page de connexion ne s'affiche pas</div>
+                        <div class="faq-a">Vérifiez votre connexion internet. Essayez de vider le cache de votre navigateur (Ctrl+Maj+Suppr sur Windows, Cmd+Maj+Suppr sur Mac) puis rechargez la page. Si le problème persiste, essayez un autre navigateur.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Le module ne charge pas / reste bloqué</div>
+                        <div class="faq-a">Rechargez la page (F5 ou Ctrl+R). Vérifiez que JavaScript est activé dans votre navigateur. Si vous utilisez un bloqueur de publicités (AdBlock, uBlock), désactivez-le pour le site Digiforma et rechargez la page.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Ma progression n'est pas enregistrée</div>
+                        <div class="faq-a">Assurez-vous d'être connecté(e) à votre compte avant de débuter un module. La progression n'est pas enregistrée si vous naviguez en mode incognito/privé. Vérifiez que les cookies sont autorisés pour le site Digiforma.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">J'ai oublié mon mot de passe</div>
+                        <div class="faq-a">Sur la page de connexion, cliquez sur <strong>« Mot de passe oublié »</strong>. Entrez votre email d'inscription. Vous recevrez un lien de réinitialisation valable 24 heures.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Mon score de quiz ne se sauvegarde pas</div>
+                        <div class="faq-a">Ne fermez pas la fenêtre du navigateur pendant le quiz. Attendez que la page de résultats s'affiche complètement avant de naviguer. Si le problème se reproduit, signalez-le au support avec le nom du module concerné.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-num">5</div>
+                    <h2>Contacter le support</h2>
+                </div>
+                <div class="contact-box">
+                    <h3>Support pédagogique et technique — CKIDE</h3>
+                    <div class="contact-row">
+                        <span class="contact-label">Email</span>
+                        <span>karim.bekrar@gmail.com</span>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-label">Délai</span>
+                        <span>Réponse sous 48 heures ouvrées (du lundi au vendredi)</span>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-label">Urgence</span>
+                        <span><span class="fill-in">[Numéro de téléphone]</span> — disponible <span class="fill-in">[horaires]</span></span>
+                    </div>
+                    <div style="margin-top:12px; font-size:0.8rem; color:var(--text-muted);">
+                        Pour tout signalement, précisez votre nom, le module concerné et une description du problème rencontré.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist -->
+            <div class="checklist">
+                <div class="checklist-title">Checklist avant de commencer</div>
+                <ul>
+                    <li>J'ai signé et renvoyé ma convention de formation et le règlement intérieur</li>
+                    <li>J'ai activé mon compte Digiforma via le lien reçu par email</li>
+                    <li>Mon ordinateur et ma connexion répondent aux prérequis techniques</li>
+                    <li>J'ai bloqué des créneaux dans mon agenda pour les 9 modules (environ 14h au total)</li>
+                    <li>Je connais la date et le lieu de la session présentielle obligatoire</li>
+                    <li>En cas de problème, je sais comment contacter le support CKIDE</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

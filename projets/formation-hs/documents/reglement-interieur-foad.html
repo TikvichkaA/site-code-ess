@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Règlement intérieur — FOAD — CKIDE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --bg-alt: #f7fafc;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 15px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .print-controls {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; gap: 10px; flex-direction: column; align-items: flex-end;
+        }
+        .print-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: var(--primary); color: white;
+            border: none; border-radius: 50px; font-family: inherit;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3); transition: all 0.3s;
+        }
+        .print-btn:hover { background: #2980b9; transform: translateY(-2px); }
+
+        .document {
+            max-width: 850px; margin: 30px auto; background: white;
+            border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .page { padding: 55px 65px; }
+
+        .doc-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 25px; margin-bottom: 10px;
+        }
+        .doc-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; color: var(--primary); margin-bottom: 6px;
+        }
+        .doc-subtitle { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+        .toc {
+            background: var(--bg-alt); border-radius: 8px;
+            padding: 20px 25px; margin-bottom: 35px; margin-top: 20px;
+        }
+        .toc-title {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--text-muted); font-weight: 600; margin-bottom: 12px;
+        }
+        .toc ol { padding-left: 20px; }
+        .toc li { font-size: 0.82rem; color: var(--text-light); padding: 2px 0; }
+
+        .article { margin-bottom: 28px; }
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem; color: var(--primary);
+            margin-bottom: 10px; padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        .article-body { font-size: 0.85rem; color: var(--text-light); line-height: 1.8; }
+        .article-body p { margin-bottom: 8px; }
+        .article-body ul { margin: 8px 0 8px 20px; }
+        .article-body ul li { margin-bottom: 4px; }
+        .article-body ol { margin: 8px 0 8px 20px; }
+        .article-body ol li { margin-bottom: 6px; }
+
+        .highlight-block {
+            background: #eaf2f8; border-left: 4px solid var(--primary);
+            padding: 14px 18px; border-radius: 0 6px 6px 0;
+            font-size: 0.83rem; color: var(--text-light);
+            margin: 12px 0;
+        }
+
+        .warning-block {
+            background: #fff8e1; border-left: 4px solid #f39c12;
+            padding: 14px 18px; border-radius: 0 6px 6px 0;
+            font-size: 0.83rem; color: #5d4037;
+            margin: 12px 0;
+        }
+
+        .signature-block {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+            margin-top: 45px; padding-top: 30px;
+            border-top: 2px solid var(--border);
+        }
+        .sig-party {
+            padding: 20px; border: 1px solid var(--border);
+            border-radius: 8px; min-height: 130px;
+        }
+        .sig-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+        .sig-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+        .sig-hint { font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+        .fill-in {
+            color: var(--primary); font-style: italic; font-weight: 500;
+            border-bottom: 1px dashed var(--primary);
+        }
+
+        @media print {
+            html { font-size: 12px; }
+            body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-controls { display: none !important; }
+            .document { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+            .page { padding: 30px 40px; }
+            @page { size: A4; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-controls">
+        <button class="print-btn" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Exporter en PDF
+        </button>
+    </div>
+
+    <div class="document">
+        <div class="page">
+
+            <div class="doc-header">
+                <div class="doc-title">Règlement intérieur</div>
+                <div class="doc-subtitle">Formation ouverte et à distance (FOAD) — CKIDE</div>
+                <div style="margin-top:12px; font-size:0.8rem; color:var(--text-muted);">
+                    Établi conformément aux articles L. 6352-3 à L. 6352-6 du Code du travail<br>
+                    Applicable à toutes les formations dispensées par CKIDE en mode FOAD
+                </div>
+            </div>
+
+            <div class="toc">
+                <div class="toc-title">Sommaire</div>
+                <ol>
+                    <li>Champ d'application</li>
+                    <li>Accès à la formation et à la plateforme</li>
+                    <li>Règles de conduite et d'usage de la plateforme</li>
+                    <li>Assiduité et suivi de la formation</li>
+                    <li>Évaluation et délivrance de l'attestation</li>
+                    <li>Propriété intellectuelle</li>
+                    <li>Protection des données personnelles</li>
+                    <li>Réclamations et litiges</li>
+                    <li>Mesures disciplinaires</li>
+                    <li>Mise à jour du règlement</li>
+                </ol>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 1 — Champ d'application</div>
+                <div class="article-body">
+                    <p>Le présent règlement intérieur s'applique à l'ensemble des stagiaires inscrits à une formation dispensée par <strong>CKIDE</strong> (15 impasse Sangu — 13016 Marseille) en modalité FOAD (formation ouverte et à distance), quelle que soit la nature de leur financement (individuel, OPCO, CPF, etc.).</p>
+                    <p>Toute inscription à une formation CKIDE implique l'acceptation sans réserve du présent règlement. Un exemplaire est remis au stagiaire lors de son inscription, conjointement à la convention de formation.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 2 — Accès à la formation et à la plateforme</div>
+                <div class="article-body">
+                    <p>L'accès aux modules e-learning est assuré via la plateforme <strong>Digiforma</strong>. Les identifiants de connexion (email et mot de passe) sont transmis par email au stagiaire au plus tard la veille du premier jour d'accès.</p>
+                    <p>Le stagiaire s'engage à :</p>
+                    <ul>
+                        <li>Maintenir la confidentialité de ses identifiants de connexion</li>
+                        <li>Ne pas partager son accès avec des tiers</li>
+                        <li>Signaler immédiatement tout accès non autorisé à son compte</li>
+                        <li>Utiliser l'accès exclusivement dans le cadre de la formation</li>
+                    </ul>
+                    <p>Toute utilisation frauduleuse des identifiants ou tentative de contournement des mécanismes d'authentification entraîne la résiliation immédiate de l'accès sans remboursement.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 3 — Règles de conduite et d'usage de la plateforme</div>
+                <div class="article-body">
+                    <p>Dans le cadre de la formation, le stagiaire s'engage à adopter un comportement respectueux et professionnel :</p>
+                    <ul>
+                        <li>Ne pas tenir de propos offensants, discriminatoires ou contraires aux règles de bienséance dans les espaces de communication</li>
+                        <li>Ne pas perturber le bon déroulement de la formation pour les autres apprenants</li>
+                        <li>Ne pas tenter d'accéder à des ressources auxquelles il n'est pas autorisé</li>
+                        <li>Ne pas publier, reproduire ou redistribuer les contenus pédagogiques</li>
+                        <li>Ne pas utiliser les outils de la plateforme à des fins étrangères à la formation</li>
+                    </ul>
+                    <div class="warning-block">
+                        <strong>Quiz et évaluations :</strong> les évaluations doivent être réalisées de façon personnelle et autonome. L'utilisation de ressources non autorisées lors des évaluations finales, ou la réalisation des quiz par une tierce personne, constitue une fraude entraînant l'annulation des résultats.
+                    </div>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 4 — Assiduité et suivi de la formation</div>
+                <div class="article-body">
+                    <p>Le stagiaire doit suivre l'intégralité du parcours e-learning dans le délai indiqué dans sa convention de formation. La plateforme enregistre automatiquement la progression (taux de complétion de chaque module, scores aux quiz, durées de connexion).</p>
+                    <p>En cas d'impossibilité de suivre la formation dans les délais prévus (maladie, force majeure), le stagiaire en informe l'organisme de formation <strong>dans les meilleurs délais</strong> par email à <strong>karim.bekrar@gmail.com</strong>. Un report peut être accordé à la discrétion de l'organisme.</p>
+                    <p>La participation à la session présentielle est obligatoire. Toute absence doit être signalée au moins 48 heures à l'avance. L'absence non justifiée à la session présentielle fait obstacle à la délivrance de l'attestation de formation.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 5 — Évaluation et délivrance de l'attestation</div>
+                <div class="article-body">
+                    <p>L'évaluation se déroule en deux temps :</p>
+                    <ol>
+                        <li><strong>Quiz en ligne (en cours de parcours) :</strong> un quiz de validation clôture chaque module. Le seuil de réussite est fixé à 70 %. Les tentatives sont illimitées. Les résultats sont enregistrés dans la plateforme.</li>
+                        <li><strong>Évaluation finale en présentiel :</strong> obligatoire pour l'obtention de l'attestation. Les modalités sont précisées dans la convocation.</li>
+                    </ol>
+                    <p>L'attestation de formation conforme à l'arrêté du 5 mars 2024 est délivrée au stagiaire ayant :</p>
+                    <ul>
+                        <li>Complété l'intégralité des 9 modules e-learning</li>
+                        <li>Validé les quiz de chaque module (ou réalisé un parcours complet même en cas de non-validation)</li>
+                        <li>Participé à la session présentielle obligatoire</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 6 — Propriété intellectuelle</div>
+                <div class="article-body">
+                    <p>L'ensemble des contenus pédagogiques mis à disposition sur la plateforme (textes, illustrations, quiz, vidéos, présentations) est protégé par le droit d'auteur. Ces contenus sont mis à disposition à titre strictement personnel et non commercial, pour la seule durée de la formation.</p>
+                    <p>Il est strictement interdit de :</p>
+                    <ul>
+                        <li>Reproduire, copier ou redistribuer tout ou partie des contenus</li>
+                        <li>Capturer les écrans des modules à des fins de partage ou de publication</li>
+                        <li>Utiliser les contenus pédagogiques à des fins commerciales ou pour dispenser des formations</li>
+                    </ul>
+                    <p>Toute violation de ces dispositions expose le stagiaire à des poursuites au titre du Code de la propriété intellectuelle.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 7 — Protection des données personnelles</div>
+                <div class="article-body">
+                    <p>CKIDE collecte et traite les données personnelles des stagiaires (nom, prénom, email, données de progression) pour les finalités suivantes :</p>
+                    <ul>
+                        <li>Gestion administrative de la formation (inscription, facturation, attestation)</li>
+                        <li>Suivi pédagogique (progression, résultats, assiduité)</li>
+                        <li>Obligations légales et réglementaires (déclaration d'activité, bilan pédagogique)</li>
+                    </ul>
+                    <p>Ces données sont conservées pendant 5 ans à compter de la fin de la formation. Elles ne sont pas transmises à des tiers à des fins commerciales.</p>
+                    <p>Conformément au RGPD, le stagiaire dispose d'un droit d'accès, de rectification, de suppression et de portabilité de ses données, qu'il peut exercer en écrivant à <strong>karim.bekrar@gmail.com</strong>.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 8 — Réclamations et litiges</div>
+                <div class="article-body">
+                    <p>Toute réclamation relative au déroulement de la formation doit être adressée par email à <strong>karim.bekrar@gmail.com</strong>. L'organisme s'engage à y répondre dans un délai de 5 jours ouvrés.</p>
+                    <p>En cas de désaccord persistant, le stagiaire peut saisir le médiateur de la consommation ou les juridictions compétentes. L'organisme peut également orienter le stagiaire vers les services de la DREETS compétente pour tout litige relatif à l'exécution du contrat de formation.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 9 — Mesures disciplinaires</div>
+                <div class="article-body">
+                    <p>Tout manquement au présent règlement peut donner lieu aux mesures suivantes, appliquées de façon proportionnée à la gravité des faits :</p>
+                    <ol>
+                        <li>Avertissement écrit</li>
+                        <li>Suspension temporaire de l'accès à la plateforme</li>
+                        <li>Résiliation de la convention de formation sans remboursement</li>
+                        <li>Signalement aux autorités compétentes en cas d'infraction pénale</li>
+                    </ol>
+                    <p>Le stagiaire est informé de la mesure envisagée et dispose d'un délai de 48 heures pour présenter ses observations par écrit avant toute décision définitive.</p>
+                </div>
+            </div>
+
+            <div class="article">
+                <div class="article-title">Article 10 — Mise à jour du règlement</div>
+                <div class="article-body">
+                    <p>Le présent règlement peut être modifié par CKIDE à tout moment, notamment pour tenir compte des évolutions réglementaires ou des conditions d'utilisation des outils numériques. La version applicable est celle en vigueur à la date de signature de la convention de formation.</p>
+                </div>
+            </div>
+
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:30px;">
+                Fait à Marseille, le <span class="fill-in">[JJ/MM/AAAA]</span>
+            </div>
+
+            <div class="signature-block">
+                <div class="sig-party">
+                    <div class="sig-label">L'organisme de formation</div>
+                    <div class="sig-name">CKIDE — Karim Bekrar</div>
+                    <div class="sig-hint">Signature précédée de la mention « Lu et approuvé »</div>
+                </div>
+                <div class="sig-party">
+                    <div class="sig-label">Le stagiaire (attestation de remise)</div>
+                    <div class="sig-name"><span class="fill-in">[NOM Prénom]</span></div>
+                    <div class="sig-hint">Signature précédée de la mention « Reçu et pris connaissance »</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

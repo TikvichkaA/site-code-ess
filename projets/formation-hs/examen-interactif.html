@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Examen Final — Hygiène &amp; Salubrité</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --success: #1a7a4a;
+            --success-bg: #eafaf1;
+            --error: #c0392b;
+            --error-bg: #fdf0ef;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =====================
+           LAYOUT
+        ===================== */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 24px 16px 40px;
+        }
+        .screen.active { display: flex; flex-direction: column; }
+
+        .card {
+            background: var(--bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* =====================
+           HEADER COMMUN
+        ===================== */
+        .exam-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .exam-org {
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--text-muted); font-weight: 600; margin-bottom: 4px;
+        }
+        .exam-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; color: var(--primary); margin-bottom: 4px;
+        }
+        .exam-subtitle { font-size: 0.82rem; color: var(--text-muted); }
+
+        /* =====================
+           SCREEN 1 — IDENTIFICATION
+        ===================== */
+        #screen-ident { justify-content: center; align-items: center; }
+        #screen-ident .card { }
+
+        .ident-info {
+            background: var(--bg-alt);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+        .ident-info-row {
+            display: flex; gap: 8px; margin-bottom: 4px;
+        }
+        .ident-info-row:last-child { margin-bottom: 0; }
+        .ident-dot {
+            width: 6px; height: 6px; background: var(--primary);
+            border-radius: 50%; margin-top: 7px; flex-shrink: 0;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        .form-label {
+            display: block; font-size: 0.78rem; font-weight: 600;
+            color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 6px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .btn-primary {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 16px;
+            background: var(--primary); color: white;
+            border: none; border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: background 0.2s, transform 0.1s;
+            -webkit-appearance: none;
+        }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:hover { background: var(--primary-light); }
+        .btn-primary:disabled {
+            background: var(--border); color: var(--text-muted); cursor: not-allowed;
+        }
+
+        /* =====================
+           SCREEN 2 — QUESTION
+        ===================== */
+        #screen-question { justify-content: flex-start; align-items: center; }
+
+        .progress-bar-wrap {
+            width: 100%; max-width: 540px; margin: 0 auto 16px;
+        }
+        .progress-label {
+            display: flex; justify-content: space-between;
+            font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;
+            font-weight: 500;
+        }
+        .progress-track {
+            height: 6px; background: var(--border); border-radius: 99px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; background: var(--primary);
+            border-radius: 99px; transition: width 0.3s ease;
+        }
+
+        .q-module-tag {
+            display: inline-block;
+            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 700; color: var(--primary);
+            background: #eaf2f8; padding: 4px 10px; border-radius: 99px;
+            margin-bottom: 14px;
+        }
+        .q-text {
+            font-size: 1.05rem; font-weight: 600; line-height: 1.5;
+            color: var(--text); margin-bottom: 22px;
+        }
+
+        .options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .option-btn {
+            display: flex; align-items: center; gap: 14px;
+            width: 100%; padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px; background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem; color: var(--text-light);
+            cursor: pointer; text-align: left;
+            transition: all 0.15s;
+            -webkit-appearance: none;
+        }
+        .option-btn:active { transform: scale(0.99); }
+        .option-letter {
+            width: 30px; height: 30px; border-radius: 50%;
+            background: var(--bg-alt); border: 2px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #eaf2f8;
+            color: var(--text);
+        }
+        .option-btn.selected .option-letter {
+            background: var(--primary); border-color: var(--primary); color: white;
+        }
+
+        .q-actions {
+            margin-top: 24px;
+        }
+
+        /* =====================
+           SCREEN 3 — RÉSULTATS
+        ===================== */
+        #screen-result { justify-content: flex-start; align-items: center; }
+
+        .score-circle-wrap { text-align: center; margin: 8px 0 24px; }
+        .score-circle {
+            width: 110px; height: 110px; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin: 0 auto 12px;
+            border: 5px solid var(--primary);
+        }
+        .score-circle.pass { border-color: var(--success); }
+        .score-circle.fail { border-color: var(--error); }
+        .score-num {
+            font-size: 1.9rem; font-weight: 800; line-height: 1;
+        }
+        .score-circle.pass .score-num { color: var(--success); }
+        .score-circle.fail .score-num { color: var(--error); }
+        .score-denom { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+        .mention-badge {
+            display: inline-block;
+            padding: 8px 20px; border-radius: 99px;
+            font-weight: 700; font-size: 0.95rem;
+        }
+        .mention-badge.pass { background: var(--success-bg); color: var(--success); }
+        .mention-badge.fail { background: var(--error-bg); color: var(--error); }
+
+        .result-breakdown {
+            margin-top: 20px;
+        }
+        .breakdown-title {
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 700; color: var(--text-muted); margin-bottom: 10px;
+        }
+        .breakdown-row {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 0; border-bottom: 1px solid var(--border);
+            font-size: 0.82rem;
+        }
+        .breakdown-row:last-child { border-bottom: none; }
+        .breakdown-label { flex: 1; color: var(--text-light); }
+        .breakdown-score { font-weight: 700; min-width: 44px; text-align: right; }
+        .breakdown-score.ok { color: var(--success); }
+        .breakdown-score.ko { color: var(--error); }
+        .breakdown-bar {
+            width: 50px; height: 6px; border-radius: 99px;
+            background: var(--border); overflow: hidden; flex-shrink: 0;
+        }
+        .breakdown-bar-fill { height: 100%; border-radius: 99px; }
+        .breakdown-bar-fill.ok { background: var(--success); }
+        .breakdown-bar-fill.ko { background: var(--error); }
+
+        /* Fiche imprimable */
+        .print-sheet {
+            margin-top: 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px; padding: 20px;
+        }
+        .print-sheet-title {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 700; color: var(--text-muted); margin-bottom: 14px;
+            border-bottom: 1px solid var(--border); padding-bottom: 8px;
+        }
+        .sheet-row {
+            display: flex; justify-content: space-between;
+            padding: 6px 0; border-bottom: 1px solid #f0f4f8;
+            font-size: 0.83rem;
+        }
+        .sheet-row:last-child { border-bottom: none; }
+        .sheet-key { color: var(--text-muted); }
+        .sheet-val { font-weight: 600; color: var(--text); }
+
+        .btn-print {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 15px;
+            border: 2px solid var(--primary); color: var(--primary);
+            border-radius: 12px; background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; margin-top: 14px;
+            transition: all 0.2s;
+            -webkit-appearance: none;
+        }
+        .btn-print:hover { background: #eaf2f8; }
+
+        .btn-restart {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 13px;
+            border: none; color: var(--text-muted);
+            border-radius: 12px; background: var(--bg-alt);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem; font-weight: 600;
+            cursor: pointer; margin-top: 10px;
+            -webkit-appearance: none;
+        }
+
+        /* =====================
+           PRINT
+        ===================== */
+        @media print {
+            body { background: white; font-size: 12px; }
+            .screen { display: none !important; }
+            #screen-result { display: block !important; min-height: unset; padding: 20px; }
+            .card { box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+            .progress-bar-wrap, .btn-print, .btn-restart { display: none !important; }
+            .score-circle-wrap, .result-breakdown { display: none !important; }
+            .print-sheet {
+                border: 1px solid #000;
+                page-break-inside: avoid;
+            }
+            .print-header-only { display: block !important; }
+            @page { size: A5; margin: 15mm; }
+        }
+        .print-header-only { display: none; }
+    </style>
+</head>
+<body>
+
+<!-- ===================== SCREEN 1 — IDENTIFICATION ===================== -->
+<div id="screen-ident" class="screen active">
+    <div class="card">
+        <div class="exam-header">
+            <div class="exam-org">CKIDE</div>
+            <div class="exam-title">Examen final</div>
+            <div class="exam-subtitle">Hygiène &amp; Salubrité — Tatouage et Perçage corporel</div>
+        </div>
+
+        <div class="ident-info">
+            <div class="ident-info-row">
+                <div class="ident-dot"></div>
+                <span>20 questions couvrant les 9 modules de la formation</span>
+            </div>
+            <div class="ident-info-row">
+                <div class="ident-dot"></div>
+                <span>Durée indicative : 30 minutes</span>
+            </div>
+            <div class="ident-info-row">
+                <div class="ident-dot"></div>
+                <span>Seuil de réussite : 60 % (12 bonnes réponses / 20)</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label" for="inp-prenom">Prénom</label>
+                <input class="form-input" type="text" id="inp-prenom" placeholder="Prénom" autocomplete="given-name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="inp-nom">Nom</label>
+                <input class="form-input" type="text" id="inp-nom" placeholder="NOM" autocomplete="family-name" style="text-transform:uppercase;">
+            </div>
+        </div>
+
+        <button class="btn-primary" id="btn-start" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Démarrer l'examen
+        </button>
+
+        <div id="load-error" style="display:none; margin-top:14px; padding:12px 14px; background:#fdf0ef; border-radius:8px; font-size:0.83rem; color:#c0392b;"></div>
+    </div>
+</div>
+
+<!-- ===================== SCREEN 2 — QUESTION ===================== -->
+<div id="screen-question" class="screen">
+    <div class="progress-bar-wrap">
+        <div class="progress-label">
+            <span id="q-counter">Question 1 / 20</span>
+            <span id="q-module-label"></span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div id="q-module-tag" class="q-module-tag"></div>
+        <div id="q-text" class="q-text"></div>
+        <ul class="options-list" id="options-list"></ul>
+        <div class="q-actions">
+            <button class="btn-primary" id="btn-next" disabled>Réponse suivante</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== SCREEN 3 — RÉSULTATS ===================== -->
+<div id="screen-result" class="screen">
+    <div class="card">
+        <div class="exam-header">
+            <div class="exam-org">CKIDE</div>
+            <div class="exam-title">Résultat</div>
+        </div>
+
+        <div class="score-circle-wrap">
+            <div class="score-circle" id="score-circle">
+                <span class="score-num" id="score-num"></span>
+                <span class="score-denom">/ 20</span>
+            </div>
+            <div class="mention-badge" id="mention-badge"></div>
+        </div>
+
+        <div class="result-breakdown">
+            <div class="breakdown-title">Résultats par module</div>
+            <div id="breakdown-list"></div>
+        </div>
+
+        <div class="print-sheet">
+            <div class="print-sheet-title">Fiche de résultat</div>
+            <div class="sheet-row"><span class="sheet-key">Stagiaire</span><span class="sheet-val" id="sheet-nom"></span></div>
+            <div class="sheet-row"><span class="sheet-key">Date</span><span class="sheet-val" id="sheet-date"></span></div>
+            <div class="sheet-row"><span class="sheet-key">Formation</span><span class="sheet-val">Hygiène &amp; Salubrité — Tatouage et Perçage</span></div>
+            <div class="sheet-row"><span class="sheet-key">Score</span><span class="sheet-val" id="sheet-score"></span></div>
+            <div class="sheet-row"><span class="sheet-key">Mention</span><span class="sheet-val" id="sheet-mention"></span></div>
+            <div class="sheet-row" style="margin-top:24px; border-top:1px solid var(--border); padding-top:16px;">
+                <span class="sheet-key" style="font-size:0.75rem;">Signature du formateur</span>
+                <span class="sheet-val" style="width:120px; border-bottom:1px solid #ccc; display:inline-block;">&nbsp;</span>
+            </div>
+        </div>
+
+        <button class="btn-print" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Imprimer / Exporter PDF
+        </button>
+
+        <button class="btn-restart" id="btn-restart">
+            Nouvel examen
+        </button>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var TOTAL_QUESTIONS = 20;
+    var PASS_THRESHOLD = 0.60;
+    var MODULE_LABELS = [
+        'Réglementation',
+        'Anatomie & physiologie',
+        'Micro-organismes & infections',
+        'Risques & prévention',
+        'Stérilisation & désinfection',
+        'Protection individuelle',
+        'Achats, traçabilité & déchets',
+        'Locaux & équipements',
+        'Asepsie — mise en pratique'
+    ];
+
+    // Distribution: modules 1 (idx 0), 3, 5 get 3 questions; rest get 2.  Total = 3*3 + 6*2 = 9+12 = 21? Let me fix.
+    // 3*2 + 6*2 = 18, then +2 on modules 0 and 4. Actually:
+    // modules 0, 4, 8 get 3; modules 1,2,3,5,6,7 get 2 — but that's 3*3+6*2=21. Too many.
+    // Simple: 2 per module = 18, +1 on module 0, +1 on module 4 = 20. OR:
+    // 9 modules, pick ceil/floor to get 20: 2,2,2,2,2,2,2,3,3 = 20
+    var PICKS = [2, 2, 2, 2, 2, 2, 2, 3, 3]; // modules 0-8 — total 20
+
+    var allBank = null;    // { 'module-1': [...], ... }
+    var examQuestions = []; // selected questions with meta
+    var answers = [];       // user answer indices
+    var currentQ = 0;
+    var candidate = { prenom: '', nom: '' };
+
+    // --- Helpers ---
+    function $(id) { return document.getElementById(id); }
+
+    function show(id) {
+        document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
+        $(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+    }
+
+    function pickQuestions(bank) {
+        var result = [];
+        for (var m = 0; m < 9; m++) {
+            var key = 'module-' + (m + 1);
+            var pool = bank[key] || [];
+            var n = PICKS[m];
+            var picked = shuffle(pool).slice(0, n);
+            picked.forEach(function (q) {
+                result.push({ q: q, moduleIdx: m });
+            });
+        }
+        return result;
+    }
+
+    // --- Fetch questions ---
+    function loadBank(callback) {
+        var paths = ['data/quizzes.json', '../data/quizzes.json', './data/quizzes.json'];
+        var idx = 0;
+        function tryNext() {
+            if (idx >= paths.length) {
+                callback(new Error('Impossible de charger les questions.'), null);
+                return;
+            }
+            var path = paths[idx++];
+            fetch(path)
+                .then(function (r) {
+                    if (!r.ok) throw new Error(r.status);
+                    return r.json();
+                })
+                .then(function (data) { callback(null, data); })
+                .catch(function () { tryNext(); });
+        }
+        tryNext();
+    }
+
+    // --- Screen 1 ---
+    function initIdent() {
+        var prenom = $('inp-prenom');
+        var nom = $('inp-nom');
+        var btn = $('btn-start');
+
+        function validate() {
+            btn.disabled = !(prenom.value.trim() && nom.value.trim());
+        }
+        prenom.addEventListener('input', validate);
+        nom.addEventListener('input', validate);
+
+        btn.addEventListener('click', function () {
+            if (btn.disabled) return;
+            candidate.prenom = prenom.value.trim();
+            candidate.nom = nom.value.trim().toUpperCase();
+
+            if (!allBank) {
+                btn.disabled = true;
+                btn.textContent = 'Chargement…';
+                loadBank(function (err, data) {
+                    if (err) {
+                        $('load-error').style.display = 'block';
+                        $('load-error').textContent = 'Erreur : ' + err.message + ' — Vérifiez votre connexion.';
+                        btn.disabled = false;
+                        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> Démarrer l\'examen';
+                        return;
+                    }
+                    allBank = data;
+                    startExam();
+                });
+            } else {
+                startExam();
+            }
+        });
+    }
+
+    function startExam() {
+        examQuestions = pickQuestions(allBank);
+        answers = new Array(TOTAL_QUESTIONS).fill(null);
+        currentQ = 0;
+        show('screen-question');
+        renderQuestion();
+    }
+
+    // --- Screen 2 ---
+    function renderQuestion() {
+        var item = examQuestions[currentQ];
+        var q = item.q;
+        var mIdx = item.moduleIdx;
+
+        // Progress
+        var pct = (currentQ / TOTAL_QUESTIONS) * 100;
+        $('progress-fill').style.width = pct + '%';
+        $('q-counter').textContent = 'Question ' + (currentQ + 1) + ' / ' + TOTAL_QUESTIONS;
+        $('q-module-label').textContent = MODULE_LABELS[mIdx];
+        $('q-module-tag').textContent = 'Module ' + (mIdx + 1) + ' — ' + MODULE_LABELS[mIdx];
+        $('q-text').textContent = q.question;
+
+        var list = $('options-list');
+        list.innerHTML = '';
+        var letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (opt, i) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.dataset.idx = i;
+            btn.innerHTML =
+                '<span class="option-letter">' + letters[i] + '</span>' +
+                '<span>' + opt + '</span>';
+            if (answers[currentQ] === i) btn.classList.add('selected');
+            btn.addEventListener('click', function () {
+                list.querySelectorAll('.option-btn').forEach(function (b) { b.classList.remove('selected'); });
+                btn.classList.add('selected');
+                answers[currentQ] = i;
+                $('btn-next').disabled = false;
+            });
+            li.appendChild(btn);
+            list.appendChild(li);
+        });
+
+        $('btn-next').disabled = (answers[currentQ] === null);
+
+        var isLast = (currentQ === TOTAL_QUESTIONS - 1);
+        $('btn-next').textContent = isLast ? 'Terminer l\'examen' : 'Question suivante';
+    }
+
+    function initQuestion() {
+        $('btn-next').addEventListener('click', function () {
+            if ($('btn-next').disabled) return;
+            if (currentQ < TOTAL_QUESTIONS - 1) {
+                currentQ++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+    }
+
+    // --- Screen 3 ---
+    function showResults() {
+        $('progress-fill').style.width = '100%';
+
+        // Score
+        var correct = 0;
+        examQuestions.forEach(function (item, i) {
+            if (answers[i] === item.q.correct) correct++;
+        });
+        var pct = correct / TOTAL_QUESTIONS;
+        var pass = pct >= PASS_THRESHOLD;
+
+        // Mention
+        var mention;
+        if (!pass)         mention = 'Non admis';
+        else if (pct < 0.70) mention = 'Admis — Passable';
+        else if (pct < 0.80) mention = 'Admis — Assez bien';
+        else if (pct < 0.90) mention = 'Admis — Bien';
+        else                 mention = 'Admis — Très bien';
+
+        // Score circle
+        var circle = $('score-circle');
+        circle.classList.toggle('pass', pass);
+        circle.classList.toggle('fail', !pass);
+        $('score-num').textContent = correct;
+
+        var badge = $('mention-badge');
+        badge.textContent = mention;
+        badge.className = 'mention-badge ' + (pass ? 'pass' : 'fail');
+
+        // Breakdown by module
+        var moduleScores = {};
+        examQuestions.forEach(function (item, i) {
+            var m = item.moduleIdx;
+            if (!moduleScores[m]) moduleScores[m] = { correct: 0, total: 0 };
+            moduleScores[m].total++;
+            if (answers[i] === item.q.correct) moduleScores[m].correct++;
+        });
+
+        var breakdownHtml = '';
+        Object.keys(moduleScores).sort(function(a,b){return a-b;}).forEach(function (m) {
+            var ms = moduleScores[m];
+            var mpct = ms.correct / ms.total;
+            var ok = ms.correct === ms.total;
+            var fillPct = Math.round(mpct * 100);
+            breakdownHtml +=
+                '<div class="breakdown-row">' +
+                '<span class="breakdown-label">M' + (parseInt(m)+1) + ' — ' + MODULE_LABELS[m] + '</span>' +
+                '<div class="breakdown-bar"><div class="breakdown-bar-fill ' + (ok?'ok':'ko') + '" style="width:' + fillPct + '%"></div></div>' +
+                '<span class="breakdown-score ' + (ok?'ok':'ko') + '">' + ms.correct + '/' + ms.total + '</span>' +
+                '</div>';
+        });
+        $('breakdown-list').innerHTML = breakdownHtml;
+
+        // Print sheet
+        var now = new Date();
+        var dateStr = now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        $('sheet-nom').textContent = candidate.prenom + ' ' + candidate.nom;
+        $('sheet-date').textContent = dateStr;
+        $('sheet-score').textContent = correct + ' / 20 (' + Math.round(pct * 100) + '%)';
+        $('sheet-mention').textContent = mention;
+
+        show('screen-result');
+    }
+
+    function initResult() {
+        $('btn-restart').addEventListener('click', function () {
+            show('screen-ident');
+            $('inp-prenom').value = '';
+            $('inp-nom').value = '';
+            $('btn-start').disabled = true;
+        });
+    }
+
+    // --- Init ---
+    initIdent();
+    initQuestion();
+    initResult();
+})();
+</script>
+</body>
+</html>

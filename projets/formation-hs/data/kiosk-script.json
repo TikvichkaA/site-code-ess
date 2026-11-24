@@ -1,0 +1,140 @@
+{
+  "version": "1.1",
+  "config": {
+    "quiz_reveal_delay": 30,
+    "break_autostart": true,
+    "show_clock": true,
+    "show_day_progress": true
+  },
+  "modules": [
+    {"unit": 1, "label": "Réglementation",        "subtitle": "Cadre juridique, produits & sanctions",       "duration": "3h30"},
+    {"unit": 2, "label": "Anatomie cutanée",       "subtitle": "Structure de la peau & cicatrisation",        "duration": "2h"},
+    {"unit": 3, "label": "Micro-organismes",       "subtitle": "Flores cutanée & résistance microbienne",     "duration": "2h"},
+    {"unit": 4, "label": "Risques infectieux",     "subtitle": "Contamination, allergies & incidents",        "duration": "2h"},
+    {"unit": 5, "label": "Stérilisation",          "subtitle": "Désinfection, validation & traçabilité",      "duration": "2h30"},
+    {"unit": 6, "label": "Protection travailleur", "subtitle": "EPI, AES, vaccination & hygiène mains",       "duration": "2h30"},
+    {"unit": 7, "label": "Achats & Déchets",       "subtitle": "Gestion matériel, encres & élimination",      "duration": "2h"},
+    {"unit": 8, "label": "Locaux",                 "subtitle": "Exigences réglementaires & entretien",        "duration": "1h30"},
+    {"unit": 9, "label": "Asepsie — Pratique",     "subtitle": "Préparation poste, protocoles & atelier",     "duration": "3h"}
+  ],
+  "unit_pages": [
+    {"id":"page-u1","type":"module_page","unit":1,"url":"../modules/module-1.html","section_duration":300,"label":"Réglementation"},
+    {"id":"page-u2","type":"module_page","unit":2,"url":"../modules/module-2.html","section_duration":300,"label":"Anatomie cutanée"},
+    {"id":"page-u3","type":"module_page","unit":3,"url":"../modules/module-3.html","section_duration":300,"label":"Micro-organismes"},
+    {"id":"page-u4","type":"module_page","unit":4,"url":"../modules/module-4.html","section_duration":300,"label":"Risques infectieux"},
+    {"id":"page-u5","type":"module_page","unit":5,"url":"../modules/module-5.html","section_duration":300,"label":"Stérilisation"},
+    {"id":"page-u6","type":"module_page","unit":6,"url":"../modules/module-6.html","section_duration":300,"label":"Protection travailleur"},
+    {"id":"page-u7","type":"module_page","unit":7,"url":"../modules/module-7.html","section_duration":300,"label":"Achats & Déchets"},
+    {"id":"page-u8","type":"module_page","unit":8,"url":"../modules/module-8.html","section_duration":300,"label":"Locaux"},
+    {"id":"page-u9","type":"module_page","unit":9,"url":"../modules/module-9.html","section_duration":300,"label":"Asepsie (Pratique)"}
+  ],
+  "days": [
+    {
+      "id": "jour1",
+      "label": "Jour 1",
+      "subtitle": "Cadre réglementaire & biologie cutanée",
+      "sequence": [
+        { "id": "cover",      "type": "slide",  "slide_index": 0,  "duration": 60,   "label": "Couverture",                       "unit": null },
+        { "id": "programme",  "type": "slide",  "slide_index": 1,  "duration": 300,  "label": "Programme",                        "unit": null },
+
+        { "id": "u1-section", "type": "slide",  "slide_index": 2,  "duration": 20,   "label": "Unité 1 — Réglementation",         "unit": 1 },
+        { "id": "u1-a",       "type": "slide",  "slide_index": 3,  "duration": 1680, "label": "1.1 Cadre juridique",              "unit": 1 },
+        { "id": "u1-b",       "type": "slide",  "slide_index": 4,  "duration": 1680, "label": "1.2 Normes & règlements",          "unit": 1 },
+        { "id": "u1-c",       "type": "slide",  "slide_index": 5,  "duration": 1680, "label": "1.3 Pratiques interdites",         "unit": 1 },
+        { "id": "u1-d",       "type": "slide",  "slide_index": 6,  "duration": 1680, "label": "1.4 Déclaration ARS",             "unit": 1 },
+        { "id": "u1-e",       "type": "slide",  "slide_index": 7,  "duration": 1680, "label": "1.5 Consentement éclairé",         "unit": 1 },
+        { "id": "u1-f",       "type": "slide",  "slide_index": 8,  "duration": 1680, "label": "1.6 Sanctions & assurances",       "unit": 1 },
+        { "id": "u1-g",       "type": "slide",  "slide_index": 9,  "duration": 1680, "label": "1.7 Maquillage permanent",         "unit": 1 },
+        { "id": "video-u1",   "type": "video",  "url": "https://www.youtube.com/watch?v=SrNcRi8NPoA", "duration": 840, "label": "Réglementation tatouage & perçage", "unit": 1, "title": "Réglementation tatouage & perçage corporel" },
+
+        { "id": "break1",     "type": "break",  "duration": 900,  "label": "Pause",                      "icon": "☕" },
+        { "id": "quiz-u1",    "type": "quiz",   "module_id": "module-1", "units": [1], "reveal_delay": 30, "label": "Quiz — Unité 1" },
+        { "id": "lunch1",     "type": "break",  "duration": 3600, "label": "Pause déjeuner",             "icon": "🍽" },
+
+        { "id": "u2-section", "type": "slide",  "slide_index": 10, "duration": 20,   "label": "Unité 2 — Anatomie cutanée",      "unit": 2 },
+        { "id": "u2-a",       "type": "slide",  "slide_index": 11, "duration": 2400, "label": "2.1 Structure de la peau",         "unit": 2 },
+        { "id": "u2-b",       "type": "slide",  "slide_index": 12, "duration": 2400, "label": "2.2 Cicatrisation",               "unit": 2 },
+        { "id": "u2-c",       "type": "slide",  "slide_index": 13, "duration": 1440, "label": "2.3 Annexes & réactions locales",  "unit": 2 },
+        { "id": "video-u2",   "type": "video",  "url": "https://www.youtube.com/watch?v=gsOtsck2I6w", "duration": 960, "label": "Anatomie de la peau & cicatrisation", "unit": 2, "title": "Anatomie de la peau et processus de cicatrisation" },
+
+        { "id": "quiz-u2",    "type": "quiz",   "module_id": "module-2", "units": [2], "reveal_delay": 30, "label": "Quiz — Unité 2" },
+        { "id": "break2",     "type": "break",  "duration": 900,  "label": "Pause",                      "icon": "☕" },
+
+        { "id": "u3-section", "type": "slide",  "slide_index": 14, "duration": 20,   "label": "Unité 3 — Micro-organismes",      "unit": 3 },
+        { "id": "u3-a",       "type": "slide",  "slide_index": 15, "duration": 2400, "label": "3.1 Classification & flores",      "unit": 3 },
+        { "id": "u3-b",       "type": "slide",  "slide_index": 16, "duration": 2400, "label": "3.2 Flores par site anatomique",   "unit": 3 },
+        { "id": "u3-c",       "type": "slide",  "slide_index": 17, "duration": 2400, "label": "3.3 Résistance & multi-barrières", "unit": 3 },
+
+        { "id": "quiz-u3",    "type": "quiz",   "module_id": "module-3", "units": [3], "reveal_delay": 30, "label": "Quiz — Unité 3" },
+        { "id": "end-day1",   "type": "end_of_day", "label": "Fin de la journée 1", "next_day": "Demain : risques infectieux, stérilisation & sécurité" }
+      ]
+    },
+    {
+      "id": "jour2",
+      "label": "Jour 2",
+      "subtitle": "Risques infectieux, stérilisation & sécurité",
+      "sequence": [
+        { "id": "u4-section", "type": "slide",  "slide_index": 18, "duration": 20,   "label": "Unité 4 — Risques infectieux",     "unit": 4 },
+        { "id": "u4-a",       "type": "slide",  "slide_index": 19, "duration": 2160, "label": "4.1 Risques allergiques & modes",  "unit": 4 },
+        { "id": "u4-b",       "type": "slide",  "slide_index": 20, "duration": 2160, "label": "4.2 Contre-indications & soins",   "unit": 4 },
+        { "id": "u4-c",       "type": "slide",  "slide_index": 21, "duration": 2520, "label": "4.3 Protocole allergie & incidents","unit": 4 },
+        { "id": "video-u4",   "type": "video",  "url": "https://www.youtube.com/watch?v=U1nD4OQFPFE", "duration": 360, "label": "Risques infectieux & AES", "unit": 4, "title": "Risques infectieux et conduite à tenir en cas d'AES" },
+
+        { "id": "break3",     "type": "break",  "duration": 900,  "label": "Pause",                      "icon": "☕" },
+
+        { "id": "u5-section", "type": "slide",  "slide_index": 22, "duration": 20,   "label": "Unité 5 — Stérilisation",          "unit": 5 },
+        { "id": "u5-a",       "type": "slide",  "slide_index": 23, "duration": 2100, "label": "5.1 Normes stérilisation",          "unit": 5 },
+        { "id": "u5-b",       "type": "slide",  "slide_index": 24, "duration": 2100, "label": "5.2 Protocole 7 étapes",            "unit": 5 },
+        { "id": "u5-c",       "type": "slide",  "slide_index": 25, "duration": 2100, "label": "5.3 Niveaux de désinfection",       "unit": 5 },
+        { "id": "u5-d",       "type": "slide",  "slide_index": 26, "duration": 2100, "label": "5.4 Validation & maintenance",      "unit": 5 },
+        { "id": "video-u5",   "type": "video",  "url": "https://www.youtube.com/watch?v=WReNYFxpuWE", "duration": 720, "label": "Stérilisation à l'autoclave", "unit": 5, "title": "Stérilisation à l'autoclave — Procédure complète" },
+
+        { "id": "quiz-u4-5",  "type": "quiz",   "module_id": "module-4", "units": [4, 5], "reveal_delay": 30, "label": "Quiz — Unités 4 & 5" },
+        { "id": "lunch2",     "type": "break",  "duration": 3600, "label": "Pause déjeuner",             "icon": "🍽" },
+
+        { "id": "u6-section", "type": "slide",  "slide_index": 27, "duration": 20,   "label": "Unité 6 — Protection du travailleur", "unit": 6 },
+        { "id": "u6-a",       "type": "slide",  "slide_index": 28, "duration": 2700, "label": "6.1 EPI & gants stériles",          "unit": 6 },
+        { "id": "u6-b",       "type": "slide",  "slide_index": 29, "duration": 2700, "label": "6.2 AES & vaccination",             "unit": 6 },
+        { "id": "u6-c",       "type": "slide",  "slide_index": 30, "duration": 2640, "label": "6.3 Hygiène des mains",             "unit": 6 },
+        { "id": "video-u6-sha",   "type": "video", "url": "https://www.youtube.com/watch?v=x2Etp2OAnTo", "duration": 180, "label": "Friction hydroalcoolique", "unit": 6, "title": "Friction hydroalcoolique — Technique en 7 étapes" },
+        { "id": "video-u6-lavage","type": "video", "url": "https://www.youtube.com/watch?v=zz3QE46YZ9c", "duration": 300, "label": "Lavage des mains OMS",    "unit": 6, "title": "Lavage des mains — Technique OMS en 7 étapes" },
+        { "id": "video-u6-gants", "type": "video", "url": "https://www.youtube.com/watch?v=sv3wvoUD2hE", "duration": 480, "label": "Enfilage gants stériles",  "unit": 6, "title": "Enfilage des gants stériles — Technique" },
+
+        { "id": "break4",     "type": "break",  "duration": 900,  "label": "Pause",                      "icon": "☕" },
+        { "id": "quiz-u6",    "type": "quiz",   "module_id": "module-6", "units": [6], "reveal_delay": 30, "label": "Quiz — Unité 6" },
+        { "id": "end-day2",   "type": "end_of_day", "label": "Fin de la journée 2", "next_day": "Demain : organisation, locaux & pratique" }
+      ]
+    },
+    {
+      "id": "jour3",
+      "label": "Jour 3",
+      "subtitle": "Organisation, locaux & mise en pratique",
+      "sequence": [
+        { "id": "u7-section", "type": "slide",  "slide_index": 31, "duration": 20,   "label": "Unité 7 — Achats & Déchets",       "unit": 7 },
+        { "id": "u7-a",       "type": "slide",  "slide_index": 32, "duration": 3360, "label": "7.1 Achats conformes & DASRI",      "unit": 7 },
+        { "id": "u7-b",       "type": "slide",  "slide_index": 33, "duration": 2700, "label": "7.2 Gestion matériel & entretien",  "unit": 7 },
+        { "id": "video-u7",   "type": "video",  "url": "https://www.youtube.com/watch?v=4t3r8J-4axY", "duration": 1140, "label": "Tri & élimination DASRI", "unit": 7, "title": "Tri et élimination des déchets DASRI" },
+
+        { "id": "break5",     "type": "break",  "duration": 900,  "label": "Pause",                      "icon": "☕" },
+
+        { "id": "u8-section", "type": "slide",  "slide_index": 34, "duration": 20,   "label": "Unité 8 — Locaux",                 "unit": 8 },
+        { "id": "u8-a",       "type": "slide",  "slide_index": 35, "duration": 2400, "label": "8.1 Aménagement 5 zones",           "unit": 8 },
+        { "id": "u8-b",       "type": "slide",  "slide_index": 36, "duration": 2400, "label": "8.2 Nettoyage & affichages",        "unit": 8 },
+        { "id": "video-u8",   "type": "video",  "url": "https://www.youtube.com/watch?v=HoPKV7VE12s", "duration": 600, "label": "Aménagement local tatouage/perçage", "unit": 8, "title": "Aménagement d'un local de tatouage / perçage" },
+
+        { "id": "quiz-u7-8",  "type": "quiz",   "module_id": "module-7", "units": [7, 8], "reveal_delay": 30, "label": "Quiz — Unités 7 & 8" },
+        { "id": "lunch3",     "type": "break",  "duration": 3600, "label": "Pause déjeuner",             "icon": "🍽" },
+
+        { "id": "u9-section", "type": "slide",  "slide_index": 37, "duration": 20,   "label": "Unité 9 — Asepsie (Pratique)",     "unit": 9 },
+        { "id": "u9-a",       "type": "slide",  "slide_index": 38, "duration": 1800, "label": "9.1 Champ stérile & antisepsie",    "unit": 9 },
+        { "id": "u9-b",       "type": "slide",  "slide_index": 39, "duration": 1800, "label": "9.2 Conservation & protocole perçage", "unit": 9 },
+        { "id": "u9-c",       "type": "slide",  "slide_index": 40, "duration": 2700, "label": "9.3 Nettoyage post-intervention",   "unit": 9 },
+        { "id": "u9-d",       "type": "slide",  "slide_index": 41, "duration": 4500, "label": "9.4 Atelier pratique",              "unit": 9 },
+
+        { "id": "break6",     "type": "break",  "duration": 900,  "label": "Pause",                      "icon": "☕" },
+        { "id": "closing",    "type": "slide",  "slide_index": 42, "duration": 300,  "label": "Clôture",                           "unit": null },
+        { "id": "end-day3",   "type": "end_of_day", "label": "Fin de la formation", "next_day": "Évaluation finale — Jour 4 (matinée)" }
+      ]
+    }
+  ]
+}
