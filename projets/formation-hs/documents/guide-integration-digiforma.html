@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide d'intégration Digiforma — CKIDE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --accent: #27ae60;
+            --warning: #e67e22;
+            --danger: #c0392b;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --bg-alt: #f7fafc;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 15px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #edf2f7;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .print-controls {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+        }
+        .print-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: var(--primary); color: white;
+            border: none; border-radius: 50px; font-family: inherit;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3); transition: all 0.3s;
+        }
+        .print-btn:hover { background: #2980b9; transform: translateY(-2px); }
+
+        .document {
+            max-width: 850px; margin: 30px auto; background: white;
+            border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .page { padding: 55px 65px; }
+
+        .doc-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 25px; margin-bottom: 35px;
+        }
+        .doc-label {
+            font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--text-muted); font-weight: 600; margin-bottom: 6px;
+        }
+        .doc-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; color: var(--primary); margin-bottom: 4px;
+        }
+        .doc-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* Checklist globale */
+        .master-checklist {
+            background: var(--bg-alt); border-radius: 10px;
+            padding: 18px 22px; margin-bottom: 35px;
+        }
+        .master-checklist-title {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 700; color: var(--primary); margin-bottom: 12px;
+        }
+        .master-steps { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .master-step {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.83rem; color: var(--text-light);
+        }
+        .ms-num {
+            width: 22px; height: 22px; background: var(--primary); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+        }
+
+        /* Étapes */
+        .etape { margin-bottom: 36px; }
+        .etape-header {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+        }
+        .etape-num {
+            width: 36px; height: 36px; background: var(--primary); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem; font-weight: 800; flex-shrink: 0;
+        }
+        .etape-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem; color: var(--primary);
+        }
+
+        .steps-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .step-item {
+            display: flex; gap: 12px; align-items: flex-start;
+        }
+        .step-check {
+            width: 20px; height: 20px; border: 2px solid var(--border);
+            border-radius: 4px; flex-shrink: 0; margin-top: 2px;
+        }
+        .step-body { font-size: 0.85rem; color: var(--text-light); flex: 1; line-height: 1.6; }
+        .step-body strong { color: var(--text); }
+        .step-body code {
+            background: var(--bg-alt); padding: 2px 7px; border-radius: 4px;
+            font-family: 'Courier New', monospace; font-size: 0.82rem;
+            border: 1px solid var(--border); color: var(--primary);
+        }
+        .step-sub {
+            margin-top: 6px; padding-left: 14px;
+            border-left: 2px solid var(--border);
+            font-size: 0.82rem; color: var(--text-muted);
+        }
+        .step-sub li { list-style: disc; margin-left: 14px; margin-bottom: 2px; }
+
+        /* Callouts */
+        .callout {
+            padding: 13px 16px; border-radius: 0 8px 8px 0;
+            font-size: 0.83rem; margin: 12px 0; line-height: 1.6;
+        }
+        .callout.info {
+            background: #eaf2f8; border-left: 4px solid var(--primary); color: var(--text-light);
+        }
+        .callout.ok {
+            background: #eafaf1; border-left: 4px solid var(--accent); color: #1a4731;
+        }
+        .callout.warn {
+            background: #fef9ec; border-left: 4px solid var(--warning); color: #7d4e1a;
+        }
+        .callout.danger {
+            background: #fdf0ef; border-left: 4px solid var(--danger); color: #7b1a1a;
+        }
+        .callout strong { display: block; margin-bottom: 2px; }
+
+        /* Table fichiers */
+        .files-table {
+            width: 100%; border-collapse: collapse;
+            font-size: 0.82rem; margin: 12px 0;
+        }
+        .files-table th {
+            background: var(--primary); color: white;
+            padding: 8px 12px; text-align: left;
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .files-table td {
+            padding: 8px 12px; border-bottom: 1px solid var(--border);
+            color: var(--text-light);
+        }
+        .files-table tr:last-child td { border-bottom: none; }
+        .files-table code {
+            background: var(--bg-alt); padding: 2px 6px; border-radius: 3px;
+            font-family: 'Courier New', monospace; font-size: 0.8rem;
+            border: 1px solid var(--border); color: var(--primary);
+        }
+        .tag-scorm {
+            display: inline-block; padding: 2px 8px; border-radius: 99px;
+            font-size: 0.68rem; font-weight: 700;
+            background: #eaf2f8; color: var(--primary);
+        }
+        .tag-doc {
+            display: inline-block; padding: 2px 8px; border-radius: 99px;
+            font-size: 0.68rem; font-weight: 700;
+            background: #eafaf1; color: var(--accent);
+        }
+
+        /* Separateur de section */
+        .section-sep {
+            border: none; border-top: 2px solid var(--border);
+            margin: 32px 0;
+        }
+
+        @media print {
+            html { font-size: 12px; }
+            body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-controls { display: none !important; }
+            .document { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+            .page { padding: 30px 40px; }
+            @page { size: A4; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-controls">
+        <button class="print-btn" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Exporter en PDF
+        </button>
+    </div>
+
+    <div class="document">
+        <div class="page">
+
+            <div class="doc-header">
+                <div class="doc-label">Documentation opérationnelle</div>
+                <div class="doc-title">Guide d'intégration Digiforma</div>
+                <div class="doc-subtitle">Formation Hygiène &amp; Salubrité — Mise en ligne des 9 modules SCORM et paramétrage de la session</div>
+            </div>
+
+            <!-- Vue d'ensemble -->
+            <div class="master-checklist">
+                <div class="master-checklist-title">Vue d'ensemble — 6 étapes</div>
+                <ul class="master-steps">
+                    <li class="master-step"><div class="ms-num">1</div> Vérifier les prérequis (abonnement LMS+, fichiers)</li>
+                    <li class="master-step"><div class="ms-num">2</div> Importer les 9 modules SCORM dans la bibliothèque</li>
+                    <li class="master-step"><div class="ms-num">3</div> Créer le programme de formation</li>
+                    <li class="master-step"><div class="ms-num">4</div> Configurer les séquences et prérequis</li>
+                    <li class="master-step"><div class="ms-num">5</div> Paramétrer la session (dates, émargement, apprenants)</li>
+                    <li class="master-step"><div class="ms-num">6</div> Tester sur un compte apprenant et valider</li>
+                </ul>
+            </div>
+
+            <!-- ÉTAPE 0 — Fichiers livrés -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num" style="background:#718096;">0</div>
+                    <div class="etape-title">Fichiers livrés — inventaire</div>
+                </div>
+
+                <table class="files-table">
+                    <thead><tr><th>Fichier</th><th>Type</th><th>Usage</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>scorm-dist/module-1-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 1 — Réglementation</td></tr>
+                        <tr><td><code>scorm-dist/module-2-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 2 — Anatomie</td></tr>
+                        <tr><td><code>scorm-dist/module-3-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 3 — Micro-organismes</td></tr>
+                        <tr><td><code>scorm-dist/module-4-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 4 — Risques</td></tr>
+                        <tr><td><code>scorm-dist/module-5-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 5 — Stérilisation</td></tr>
+                        <tr><td><code>scorm-dist/module-6-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 6 — EPI</td></tr>
+                        <tr><td><code>scorm-dist/module-7-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 7 — Achats/Déchets</td></tr>
+                        <tr><td><code>scorm-dist/module-8-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 8 — Locaux</td></tr>
+                        <tr><td><code>scorm-dist/module-9-scorm.zip</code></td><td><span class="tag-scorm">SCORM</span></td><td>Module 9 — Asepsie</td></tr>
+                        <tr><td><code>documents/convention-formation-foad.html</code></td><td><span class="tag-doc">Document</span></td><td>À faire signer à chaque apprenant</td></tr>
+                        <tr><td><code>documents/reglement-interieur-foad.html</code></td><td><span class="tag-doc">Document</span></td><td>À remettre à chaque apprenant</td></tr>
+                        <tr><td><code>documents/guide-technique-apprenant.html</code></td><td><span class="tag-doc">Document</span></td><td>À envoyer avec les identifiants</td></tr>
+                        <tr><td><code>documents/note-modalites-evaluation.html</code></td><td><span class="tag-doc">Document</span></td><td>À remettre avant la session présentielle</td></tr>
+                        <tr><td><code>examen-interactif.html</code></td><td><span class="tag-doc">App web</span></td><td>Examen final sur smartphone — session présentielle</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- ÉTAPE 1 — Prérequis -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num">1</div>
+                    <div class="etape-title">Prérequis</div>
+                </div>
+
+                <div class="callout danger">
+                    <strong>Add-on LMS+ obligatoire</strong>
+                    L'import SCORM n'est pas disponible sur l'abonnement Digiforma standard. Il faut activer l'add-on <strong>LMS+</strong> sur le compte CKIDE avant de commencer. Contacter Digiforma via le chat ou support@digiforma.com pour l'activer.
+                </div>
+
+                <ul class="steps-list" style="margin-top:14px;">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Compte Digiforma actif avec add-on LMS+</strong>
+                            <div class="step-sub">Vérifier dans Paramètres &gt; Abonnement que "LMS+" apparaît dans les modules actifs.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Les 9 fichiers ZIP SCORM disponibles localement</strong>
+                            <div class="step-sub">Dossier <code>scorm-dist/</code> — 9 fichiers, ~115 Ko chacun.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Informations de la formation prêtes</strong>
+                            <div class="step-sub"><ul>
+                                <li>Intitulé : « Formation Hygiène et Salubrité — Tatouage et Perçage corporel »</li>
+                                <li>Durée totale : 21 h (14 h e-learning + 7 h présentiel)</li>
+                                <li>Référence : Arrêté du 5 mars 2024</li>
+                                <li>N° de déclaration d'activité de CKIDE</li>
+                            </ul></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- ÉTAPE 2 — Import SCORM -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num">2</div>
+                    <div class="etape-title">Importer les 9 modules SCORM</div>
+                </div>
+
+                <div class="callout info">
+                    Cette opération est à répéter 9 fois, une par module. Prévoir 10-15 minutes au total.
+                </div>
+
+                <ul class="steps-list" style="margin-top:14px;">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Naviguer vers la bibliothèque SCORM</strong>
+                            <div class="step-sub">Menu principal &gt; <strong>Bibliothèque</strong> &gt; <strong>Modules SCORM</strong> (ou <strong>E-learning</strong> selon la version).</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Cliquer sur « Importer un module SCORM »</strong>
+                            <div class="step-sub">Bouton en haut à droite de la bibliothèque.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Uploader le fichier ZIP</strong>
+                            <div class="step-sub">Sélectionner <code>module-1-scorm.zip</code>. Attendre la fin du traitement (quelques secondes). Digiforma lit automatiquement le <code>imsmanifest.xml</code> et remplit le titre.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Vérifier le titre importé</strong>
+                            <div class="step-sub">Le titre doit correspondre au module (ex. « Module 1 — Réglementation tatouage &amp; perçage »). Corriger si Digiforma a tronqué.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Répéter pour les modules 2 à 9</strong>
+                            <div class="step-sub">Même procédure avec chaque ZIP. Nommer chaque module clairement pour les retrouver facilement.</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="callout warn" style="margin-top:14px;">
+                    <strong>Si l'import échoue</strong>
+                    Vérifier que le ZIP contient bien un <code>imsmanifest.xml</code> à la racine (pas dans un sous-dossier). En cas d'erreur persistante, régénérer les packages via <code>python build-scorm.py</code> et réessayer.
+                </div>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- ÉTAPE 3 — Créer le programme -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num">3</div>
+                    <div class="etape-title">Créer le programme de formation</div>
+                </div>
+
+                <ul class="steps-list">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Menu &gt; Programmes &gt; Nouveau programme</strong>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Renseigner les informations du programme</strong>
+                            <div class="step-sub"><ul>
+                                <li>Intitulé : « Hygiène et Salubrité — Tatouage et Perçage corporel »</li>
+                                <li>Durée totale : <strong>21 h</strong></li>
+                                <li>Modalité : <strong>FOAD hybride</strong> (distanciel + présentiel)</li>
+                                <li>Objectifs pédagogiques : reprendre les 9 thèmes des modules</li>
+                                <li>Public visé : professionnels du tatouage et du perçage</li>
+                                <li>Prérequis : aucun</li>
+                            </ul></div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Ajouter les 9 modules SCORM au programme</strong>
+                            <div class="step-sub">Dans l'onglet « Contenu » ou « Séquences » du programme, ajouter chaque module depuis la bibliothèque SCORM dans l'ordre (1 → 9).</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Ajouter la partie présentielle</strong>
+                            <div class="step-sub">Ajouter un bloc « Présentiel » ou « Journée en salle » de 7 h après les 9 modules, indiquant qu'il s'agit de l'évaluation finale obligatoire.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Renseigner la durée de chaque module SCORM</strong>
+                            <div class="step-sub">Environ 1 h 30 par module (14 h e-learning / 9 modules). Digiforma peut calculer la durée totale automatiquement.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Sauvegarder le programme</strong>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- ÉTAPE 4 — Séquences et prérequis -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num">4</div>
+                    <div class="etape-title">Configurer les séquences et prérequis</div>
+                </div>
+
+                <div class="callout info">
+                    Les prérequis entre modules forcent l'apprenant à compléter le module N avant d'accéder au module N+1. C'est optionnel mais recommandé pour garantir un parcours ordonné.
+                </div>
+
+                <ul class="steps-list" style="margin-top:14px;">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Dans les paramètres de chaque module (2 à 9)</strong>, définir le module précédent comme prérequis.
+                            <div class="step-sub">Module 2 requiert Module 1 complété, Module 3 requiert Module 2, etc.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Définir la condition de complétion</strong>
+                            <div class="step-sub">Choisir « Complété » (l'apprenant a parcouru le module) plutôt que « Réussi » (score ≥ 70 %) pour ne pas bloquer les apprenants en difficulté sur un quiz.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Paramétrer le suivi de progression</strong>
+                            <div class="step-sub">Activer la remontée des scores SCORM si l'option est disponible — Digiforma affiche alors le score de chaque quiz dans le tableau de bord formateur.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- ÉTAPE 5 — Session -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num">5</div>
+                    <div class="etape-title">Créer une session et inscrire les apprenants</div>
+                </div>
+
+                <ul class="steps-list">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Menu &gt; Sessions &gt; Nouvelle session</strong>
+                            <div class="step-sub">Associer au programme créé à l'étape 3.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Renseigner les dates</strong>
+                            <div class="step-sub"><ul>
+                                <li>Période e-learning : date d'ouverture → date limite (ex. J à J+21)</li>
+                                <li>Journée présentielle : date et lieu</li>
+                            </ul></div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Paramétrer l'émargement électronique</strong>
+                            <div class="step-sub">Dans l'onglet « Émargement » de la session : activer l'émargement numérique pour la journée présentielle. Chaque apprenant signe depuis son smartphone à l'arrivée. Désactiver l'émargement pour les modules e-learning (la progression SCORM fait foi).</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Ajouter les apprenants</strong>
+                            <div class="step-sub">Menu Apprenants de la session &gt; Ajouter. Saisir nom, prénom, email pour chaque stagiaire. Digiforma envoie automatiquement les identifiants de connexion par email.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Envoyer les documents d'admission</strong>
+                            <div class="step-sub">Joindre à l'email de bienvenue (ou envoyer séparément) :
+                            <ul>
+                                <li>Convention de formation FOAD (à signer et retourner)</li>
+                                <li>Règlement intérieur (accusé de réception)</li>
+                                <li>Guide technique apprenant</li>
+                                <li>Note modalités d'évaluation</li>
+                            </ul>
+                            Ces 4 documents sont dans le dossier <code>documents/</code>. Les ouvrir, Exporter en PDF, envoyer.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Paramétrer l'attestation de formation</strong>
+                            <div class="step-sub">Dans les paramètres de la session, configurer la génération automatique de l'attestation à la fin de la formation. Vérifier que le modèle mentionne l'arrêté du 5 mars 2024 et la durée de 21 h.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- ÉTAPE 6 — Test -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num">6</div>
+                    <div class="etape-title">Tester sur un compte apprenant</div>
+                </div>
+
+                <div class="callout ok">
+                    <strong>À faire avant d'ouvrir la session au premier vrai apprenant.</strong>
+                    Ce test prend environ 20 minutes et évite les mauvaises surprises.
+                </div>
+
+                <ul class="steps-list" style="margin-top:14px;">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Créer un apprenant test</strong>
+                            <div class="step-sub">Ex. prénom « Test », email = votre email perso. Inscrire à la session.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Se connecter en tant qu'apprenant test</strong>
+                            <div class="step-sub">Ouvrir le lien reçu par email, créer le mot de passe, accéder au tableau de bord.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Lancer le Module 1 et vérifier</strong>
+                            <div class="step-sub"><ul>
+                                <li>Le contenu HTML du module s'affiche correctement dans l'iframe</li>
+                                <li>Les images et illustrations sont visibles</li>
+                                <li>Le quiz se lance et les réponses fonctionnent</li>
+                                <li>Après validation du quiz, le score remonte dans Digiforma (vérifier côté formateur)</li>
+                                <li>Le module passe au statut « Complété »</li>
+                            </ul></div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Vérifier la progression côté formateur</strong>
+                            <div class="step-sub">Menu Suivi &gt; sélectionner la session &gt; vérifier que le taux de complétion de l'apprenant test s'est mis à jour.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Supprimer ou archiver l'apprenant test</strong> avant d'ouvrir la session.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- Examen interactif -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num" style="background:#1a6b4a;">+</div>
+                    <div class="etape-title" style="color:#1a6b4a;">Examen final interactif — session présentielle</div>
+                </div>
+
+                <div class="callout ok">
+                    L'examen final <code>examen-interactif.html</code> fonctionne indépendamment de Digiforma — les apprenants y accèdent via leur smartphone le jour du présentiel.
+                </div>
+
+                <ul class="steps-list" style="margin-top:14px;">
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Option A — Via l'hébergement web</strong>
+                            <div class="step-sub">Si le site formation est hébergé (Netlify ou autre), <code>examen-interactif.html</code> est accessible à l'URL du site. Partager l'URL aux apprenants en début de session (écrire au tableau ou QR code).</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Option B — En réseau local</strong>
+                            <div class="step-sub">Depuis le PC formateur, lancer un serveur local simple : <code>python -m http.server 8000</code> dans le dossier de la formation. Les apprenants accèdent via <code>http://[IP-du-PC]:8000/examen-interactif.html</code> — tous doivent être sur le même Wi-Fi.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Déroulement de l'examen</strong>
+                            <div class="step-sub"><ul>
+                                <li>Chaque apprenant saisit son prénom et nom</li>
+                                <li>20 questions tirées aléatoirement (différentes pour chaque apprenant)</li>
+                                <li>À la fin : affichage du score + mention, fiche nominative</li>
+                                <li>Bouton « Imprimer » → PDF → le formateur récupère les fiches</li>
+                            </ul></div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-check"></div>
+                        <div class="step-body">
+                            <strong>Seuil de réussite : 60 %</strong> (12 bonnes réponses / 20)
+                            <div class="step-sub">La fiche de résultat indique la mention : Admis (Passable / Assez bien / Bien / Très bien) ou Non admis.</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="callout warn" style="margin-top:14px;">
+                    <strong>Note importante</strong>
+                    Les résultats de l'examen interactif ne remontent pas automatiquement dans Digiforma (il ne s'agit pas d'un module SCORM). Le formateur doit saisir manuellement le résultat final dans le suivi Digiforma, ou conserver les fiches PDF imprimées comme justificatifs.
+                </div>
+            </div>
+
+            <hr class="section-sep">
+
+            <!-- Support -->
+            <div class="etape">
+                <div class="etape-header">
+                    <div class="etape-num" style="background:#718096;">?</div>
+                    <div class="etape-title" style="color:#718096;">Support et ressources</div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; font-size:0.83rem; color:var(--text-light);">
+                    <div style="background:var(--bg-alt); border-radius:8px; padding:16px;">
+                        <div style="font-weight:700; color:var(--text); margin-bottom:8px;">Support Digiforma</div>
+                        <div>Chat intégré dans l'interface Digiforma</div>
+                        <div style="margin-top:4px;">support@digiforma.com</div>
+                        <div style="margin-top:4px; font-size:0.78rem; color:var(--text-muted);">Documentation : help.digiforma.com</div>
+                    </div>
+                    <div style="background:var(--bg-alt); border-radius:8px; padding:16px;">
+                        <div style="font-weight:700; color:var(--text); margin-bottom:8px;">Problème SCORM / packages</div>
+                        <div>Régénérer les packages :</div>
+                        <div style="margin-top:4px;"><code style="background:white;padding:2px 6px;border-radius:4px;font-family:monospace;border:1px solid var(--border);color:var(--primary);">python build-scorm.py</code></div>
+                        <div style="margin-top:4px; font-size:0.78rem; color:var(--text-muted);">Requires Python 3.8+</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
