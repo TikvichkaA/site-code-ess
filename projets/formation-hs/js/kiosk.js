@@ -317,7 +317,7 @@
 
   /* ---- Quizzes ---- */
   function playQuiz(item) {
-    const questions = quizData?.[item.module_id] ?? [];
+    const questions = (quizData?.[item.module_id] ?? []).slice(0, 5);
     const delay     = item.reveal_delay ?? script.config?.quiz_reveal_delay ?? 30;
 
     const overlay = document.createElement('div');
@@ -367,7 +367,7 @@
       <div class="kiosk-quiz-q" data-q="${i}" data-correct="${q.correct ?? 0}">
         <div class="kiosk-quiz-q-text">${i + 1}. ${q.question}</div>
         <div class="kiosk-quiz-options">${opts}</div>
-        ${q.explanation ? `<div class="kiosk-quiz-explanation" id="kiosk-exp-${i}">${q.explanation}</div>` : ''}
+        ${(q.explanation || q.feedback) ? `<div class="kiosk-quiz-explanation" id="kiosk-exp-${i}">${q.explanation || q.feedback}</div>` : ''}
       </div>`;
   }
 
@@ -386,17 +386,41 @@
     const overlay = document.createElement('div');
     overlay.className = 'kiosk-overlay kiosk-video-overlay';
     overlay.id = 'kiosk-video-overlay';
-    const embedUrl = toEmbedUrl(item.url) + '?autoplay=1&rel=0&modestbranding=1';
+    const embedUrl = toEmbedUrl(item.url) + '?autoplay=1&rel=0&modestbranding=1&enablejsapi=1';
     overlay.innerHTML = `
       <div class="kiosk-video-header">${item.title || item.label}</div>
-      <iframe class="kiosk-video-frame" src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <div style="position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center">
+        <iframe class="kiosk-video-frame" src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <div id="kiosk-video-fallback" style="display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;background:rgba(10,10,20,0.95)">
+          <div style="font-size:3.5rem;opacity:0.4">▶</div>
+          <div style="font-size:1.2rem;color:#e2e8f0;font-weight:600;text-align:center;max-width:620px">${item.title || item.label}</div>
+          <div style="color:#718096;font-size:0.9rem">Vidéo non disponible en mode local (file://)</div>
+          <a href="${item.url}" target="_blank" rel="noopener" style="background:#e53e3e;color:#fff;padding:0.75rem 1.75rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:1rem;margin-top:0.5rem">▶ Regarder sur YouTube</a>
+        </div>
+      </div>
       <button class="kiosk-video-skip">Passer la vidéo ›</button>
     `;
     document.body.appendChild(overlay);
+
+    let ytReady = false;
+    function onYtMsg(e) {
+      if (!String(e.origin).includes('youtube')) return;
+      try { const d = JSON.parse(e.data); if (d.event === 'ready' || d.event === 'infoDelivery') ytReady = true; } catch {}
+    }
+    window.addEventListener('message', onYtMsg);
+    const fallbackTimer = setTimeout(() => {
+      if (!ytReady) {
+        const fb = document.getElementById('kiosk-video-fallback');
+        if (fb) fb.style.display = 'flex';
+      }
+    }, 4000);
+
+    function cleanup() { clearTimeout(fallbackTimer); window.removeEventListener('message', onYtMsg); }
+
     overlay.querySelector('.kiosk-video-skip').addEventListener('click', () => {
-      clearInterval(tickInterval); overlay.remove(); advanceItem();
+      clearInterval(tickInterval); cleanup(); overlay.remove(); advanceItem();
     });
-    startCountdown(item.duration, false, () => { overlay.remove(); advanceItem(); });
+    startCountdown(item.duration, false, () => { cleanup(); overlay.remove(); advanceItem(); });
   }
 
   /* ---- Module pages ---- */
@@ -529,10 +553,11 @@
   function updateBar(item) {
     if (!bar) return;
     const pos = currentSeq.findIndex(i => i.id === item.id);
+    const displayPos = pos >= 0 ? pos + 1 : currentSeq.length;
     if (unitBadge)    unitBadge.textContent    = item.unit ? 'Unité ' + item.unit : currentLabel;
     if (itemLabel)    itemLabel.textContent    = item.label || '';
     if (dayBadge)     dayBadge.textContent     = currentLabel;
-    if (progressText) progressText.textContent = (pos + 1) + ' / ' + currentSeq.length;
+    if (progressText) progressText.textContent = displayPos + ' / ' + currentSeq.length;
   }
 
   /* ------------------------------------------------------------------ */
@@ -562,7 +587,7 @@
   /* ------------------------------------------------------------------ */
   /*  Public API                                                          */
   /* ------------------------------------------------------------------ */
-  window.kioskPlayer = { open: showStartModal };
+  window.kioskPlayer = { open: showStartModal, skip: advanceItem };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
