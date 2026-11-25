@@ -317,7 +317,9 @@
 
   /* ---- Quizzes ---- */
   function playQuiz(item) {
-    const questions = (quizData?.[item.module_id] ?? []).slice(0, 5);
+    const moduleIds = Array.isArray(item.module_ids) ? item.module_ids : (item.module_id ? [item.module_id] : []);
+    const pool      = moduleIds.flatMap(id => quizData?.[id] ?? []);
+    const questions = pool.sort(() => Math.random() - 0.5).slice(0, 5);
     const delay     = item.reveal_delay ?? script.config?.quiz_reveal_delay ?? 30;
 
     const overlay = document.createElement('div');

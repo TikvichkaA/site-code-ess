@@ -89,7 +89,7 @@
         { "id": "u5-d",       "type": "slide",  "slide_index": 26, "duration": 2100, "label": "5.4 Validation & maintenance",      "unit": 5 },
         { "id": "video-u5",   "type": "video",  "url": "https://www.youtube.com/watch?v=WReNYFxpuWE", "duration": 720, "label": "Stérilisation à l'autoclave", "unit": 5, "title": "Stérilisation à l'autoclave — Procédure complète" },
 
-        { "id": "quiz-u4-5",  "type": "quiz",   "module_id": "module-4", "units": [4, 5], "reveal_delay": 30, "label": "Quiz — Unités 4 & 5" },
+        { "id": "quiz-u4-5",  "type": "quiz",   "module_ids": ["module-4","module-5"], "units": [4, 5], "reveal_delay": 30, "label": "Quiz — Unités 4 & 5" },
         { "id": "lunch2",     "type": "break",  "duration": 3600, "label": "Pause déjeuner",             "icon": "🍽" },
 
         { "id": "u6-section", "type": "slide",  "slide_index": 27, "duration": 20,   "label": "Unité 6 — Protection du travailleur", "unit": 6 },
@@ -122,7 +122,7 @@
         { "id": "u8-b",       "type": "slide",  "slide_index": 36, "duration": 2400, "label": "8.2 Nettoyage & affichages",        "unit": 8 },
         { "id": "video-u8",   "type": "video",  "url": "https://www.youtube.com/watch?v=HoPKV7VE12s", "duration": 600, "label": "Aménagement local tatouage/perçage", "unit": 8, "title": "Aménagement d'un local de tatouage / perçage" },
 
-        { "id": "quiz-u7-8",  "type": "quiz",   "module_id": "module-7", "units": [7, 8], "reveal_delay": 30, "label": "Quiz — Unités 7 & 8" },
+        { "id": "quiz-u7-8",  "type": "quiz",   "module_ids": ["module-7","module-8"], "units": [7, 8], "reveal_delay": 30, "label": "Quiz — Unités 7 & 8" },
         { "id": "lunch3",     "type": "break",  "duration": 3600, "label": "Pause déjeuner",             "icon": "🍽" },
 
         { "id": "u9-section", "type": "slide",  "slide_index": 37, "duration": 20,   "label": "Unité 9 — Asepsie (Pratique)",     "unit": 9 },
