@@ -27,7 +27,7 @@
   /*  DOM refs                                                            */
   /* ------------------------------------------------------------------ */
   let bar, timerFill, timerText, unitBadge, itemLabel,
-      clock, dayBadge, progressText, pauseBtn, skipBtn, pauseOverlay;
+      clock, dayBadge, progressText, pauseBtn, skipBtn, prevBtn, pauseOverlay;
 
   /* ------------------------------------------------------------------ */
   /*  Init                                                                */
@@ -63,6 +63,7 @@
         <span class="kiosk-day-badge" id="kiosk-day-badge"></span>
         <span class="kiosk-clock" id="kiosk-clock"></span>
         <span class="kiosk-progress-text" id="kiosk-progress-text"></span>
+        <button class="kiosk-prev-btn" id="kiosk-prev-btn" title="Revenir en arrière">⏮</button>
         <button class="kiosk-skip-btn" id="kiosk-skip-btn" title="Passer au suivant">⏭</button>
         <button class="kiosk-pause-btn" id="kiosk-pause-btn" title="Pause (Échap)">⏸</button>
       </div>
@@ -78,6 +79,7 @@
     progressText = document.getElementById('kiosk-progress-text');
     pauseBtn     = document.getElementById('kiosk-pause-btn');
     skipBtn      = document.getElementById('kiosk-skip-btn');
+    prevBtn      = document.getElementById('kiosk-prev-btn');
 
     pauseOverlay = document.createElement('div');
     pauseOverlay.className = 'kiosk-overlay kiosk-pause-overlay';
@@ -107,6 +109,15 @@
       const overlay = document.querySelector('.kiosk-overlay:not(.kiosk-pause-overlay)');
       if (overlay) skipCurrentOverlay(overlay);
       else { clearInterval(tickInterval); advanceItem(); }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIdx <= 0) return;
+      clearInterval(tickInterval);
+      clearTimeout(quizRevealTimeout);
+      clearOverlays();
+      currentIdx--;
+      playCurrentItem();
     });
 
     document.addEventListener('keydown', e => {
@@ -434,6 +445,9 @@
 
   /* ---- Module pages ---- */
   function playModulePage(item) {
+    /* Reset timer bar immediately — iframe load is async */
+    if (timerFill) { timerFill.style.transition = 'none'; timerFill.style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => { timerFill.style.transition = ''; })); }
+    if (timerText) timerText.textContent = 'Chargement…';
     const overlay = document.createElement('div');
     overlay.className = 'kiosk-overlay kiosk-module-overlay';
     overlay.id = 'kiosk-module-overlay';
@@ -530,6 +544,13 @@
     remaining = seconds;
     const total = seconds;
     clearInterval(tickInterval);
+    /* Reset bar instantly — bypass the CSS transition */
+    if (timerFill) {
+      timerFill.style.transition = 'none';
+      timerFill.style.width = '100%';
+      timerFill.classList.remove('kiosk-timer-urgent');
+      requestAnimationFrame(() => requestAnimationFrame(() => { timerFill.style.transition = ''; }));
+    }
     updateTimerUI(remaining, total);
     tickInterval = setInterval(() => {
       if (paused) return;
@@ -567,6 +588,7 @@
     if (itemLabel)    itemLabel.textContent    = item.label || '';
     if (dayBadge)     dayBadge.textContent     = currentLabel;
     if (progressText) progressText.textContent = displayPos + ' / ' + currentSeq.length;
+    if (prevBtn)      prevBtn.disabled         = currentIdx <= 0;
   }
 
   /* ------------------------------------------------------------------ */
