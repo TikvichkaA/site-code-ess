@@ -108,6 +108,20 @@ body.kiosk-active #kiosk-bar { display: flex; }
     font-size: 0.78rem;
     font-variant-numeric: tabular-nums;
 }
+.kiosk-skip-btn {
+    background: rgba(72,187,120,0.18);
+    border: 1px solid rgba(72,187,120,0.35);
+    color: #9ae6b4;
+    border-radius: 6px;
+    padding: 0 10px;
+    height: 32px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+}
+.kiosk-skip-btn:hover { background: rgba(72,187,120,0.32); }
+
 .kiosk-pause-btn {
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.2);

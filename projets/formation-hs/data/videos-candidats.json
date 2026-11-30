@@ -1,0 +1,137 @@
+{
+  "_note": "Vidéos candidates à intégrer dans le kiosk — à vérifier avant ajout. Statut: 'candidate' | 'validée' | 'rejetée'",
+  "videos": [
+    {
+      "id": "v-reach-encres",
+      "unit": 1,
+      "label": "Encres tatouage interdites — règlement REACH",
+      "title": "C'est FINI ! Les encres tatouages interdites à cause du règlement REACH",
+      "url": "https://www.youtube.com/watch?v=KY1yxuhtAhw",
+      "langue": "fr",
+      "duree_estimee": 600,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-formation-hs-dermoacademie",
+      "unit": 1,
+      "label": "Formation H&S tatouage/perçage/MP — Dermo Académie",
+      "title": "FORMATION HYGIENE ET SALUBRITE pour la pratique du Tatouage, Piercing, Maquillage permanent",
+      "url": "https://www.youtube.com/watch?v=Sgfb10bfdFc",
+      "langue": "fr",
+      "duree_estimee": 300,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-peau-epiderme",
+      "unit": 2,
+      "label": "Structure de la peau : l'épiderme",
+      "title": "Structure de la peau : l'épiderme",
+      "url": "https://www.youtube.com/watch?v=QPIOqNBYtyA",
+      "langue": "fr",
+      "duree_estimee": 480,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-peau-derme",
+      "unit": 2,
+      "label": "Jonction dermo-épidermique, derme et hypoderme",
+      "title": "02 la jonction dermo-épidermique, le derme et l'hypoderme",
+      "url": "https://www.youtube.com/watch?v=x6LISgp90hw",
+      "langue": "fr",
+      "duree_estimee": 480,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-biologie-peau",
+      "unit": 2,
+      "label": "Biologie de la peau — vue d'ensemble",
+      "title": "Biologie de la peau",
+      "url": "https://www.youtube.com/watch?v=6HvLDfpOZDA",
+      "langue": "fr",
+      "duree_estimee": 600,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-microbiologie-intro",
+      "unit": 3,
+      "label": "Microbiologie : virus, bactéries, champignons, parasites",
+      "title": "Microbiologie (les virus, les bactéries, les champignons, Les Parasites)",
+      "url": "https://www.youtube.com/watch?v=HVSJfOu2o_I",
+      "langue": "fr",
+      "duree_estimee": 600,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-micro-organismes-intro",
+      "unit": 3,
+      "label": "Introduction aux micro-organismes",
+      "title": "Introduction aux micro-organismes (1)",
+      "url": "https://www.youtube.com/watch?v=Au9me7oNlSQ",
+      "langue": "fr",
+      "duree_estimee": 480,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-maladies-infectieuses",
+      "unit": 3,
+      "label": "Maladies infectieuses — 2 min pour comprendre",
+      "title": "Maladies infectieuses - 2 minutes pour comprendre",
+      "url": "https://www.youtube.com/watch?v=zC_9Y7t4Y2s",
+      "langue": "fr",
+      "duree_estimee": 120,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-dasri-filiere",
+      "unit": 7,
+      "label": "La filière DASRI",
+      "title": "La filière DASRI",
+      "url": "https://www.youtube.com/watch?v=iEhoSs3IP-s",
+      "langue": "fr",
+      "duree_estimee": 300,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-dasri-dechets-dangereux",
+      "unit": 7,
+      "label": "Déchets dangereux : seringues, compresses, bistouris",
+      "title": "Seringues, compresses, bistouris : des déchets dangereux à traiter rapidement",
+      "url": "https://www.youtube.com/watch?v=x0U425P3fRQ",
+      "langue": "fr",
+      "duree_estimee": 180,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-dasri-seche-healthcare",
+      "unit": 7,
+      "label": "Gestion déchets infectieux — Séché Healthcare",
+      "title": "Zoom sur Séché Healthcare et la gestion des déchets infectieux",
+      "url": "https://www.youtube.com/watch?v=wlVNrNYk3mw",
+      "langue": "fr",
+      "duree_estimee": 240,
+      "statut": "candidate"
+    },
+    {
+      "id": "v-chirurgien-preparation",
+      "unit": 9,
+      "label": "Comment un chirurgien se prépare au bloc",
+      "title": "Comment un chirurgien se prépare au bloc opératoire",
+      "url": "https://www.youtube.com/shorts/yLoFxJXTp2c",
+      "langue": "fr",
+      "duree_estimee": 60,
+      "note": "YouTube Short — tester la compatibilité iframe",
+      "statut": "candidate"
+    },
+    {
+      "id": "v-sterile-field-setup",
+      "unit": 9,
+      "label": "Mise en place d'un champ stérile",
+      "title": "How to Set Up a Sterile Field",
+      "url": "https://www.youtube.com/watch?v=6yDgulfywvs",
+      "langue": "en",
+      "duree_estimee": 300,
+      "note": "En anglais — visuel suffisamment clair sans commentaire",
+      "statut": "candidate"
+    }
+  ]
+}

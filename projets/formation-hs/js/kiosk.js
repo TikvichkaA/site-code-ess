@@ -27,7 +27,7 @@
   /*  DOM refs                                                            */
   /* ------------------------------------------------------------------ */
   let bar, timerFill, timerText, unitBadge, itemLabel,
-      clock, dayBadge, progressText, pauseBtn, pauseOverlay;
+      clock, dayBadge, progressText, pauseBtn, skipBtn, pauseOverlay;
 
   /* ------------------------------------------------------------------ */
   /*  Init                                                                */
@@ -63,6 +63,7 @@
         <span class="kiosk-day-badge" id="kiosk-day-badge"></span>
         <span class="kiosk-clock" id="kiosk-clock"></span>
         <span class="kiosk-progress-text" id="kiosk-progress-text"></span>
+        <button class="kiosk-skip-btn" id="kiosk-skip-btn" title="Passer au suivant">⏭</button>
         <button class="kiosk-pause-btn" id="kiosk-pause-btn" title="Pause (Échap)">⏸</button>
       </div>
     `;
@@ -76,6 +77,7 @@
     dayBadge     = document.getElementById('kiosk-day-badge');
     progressText = document.getElementById('kiosk-progress-text');
     pauseBtn     = document.getElementById('kiosk-pause-btn');
+    skipBtn      = document.getElementById('kiosk-skip-btn');
 
     pauseOverlay = document.createElement('div');
     pauseOverlay.className = 'kiosk-overlay kiosk-pause-overlay';
@@ -101,6 +103,11 @@
   /* ------------------------------------------------------------------ */
   function bindControls() {
     pauseBtn.addEventListener('click', togglePause);
+    skipBtn.addEventListener('click', () => {
+      const overlay = document.querySelector('.kiosk-overlay:not(.kiosk-pause-overlay)');
+      if (overlay) skipCurrentOverlay(overlay);
+      else { clearInterval(tickInterval); advanceItem(); }
+    });
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
@@ -358,7 +365,7 @@
         clearInterval(revealTick);
         revealQuizAnswers(overlay, questions);
         overlay.querySelector('#kiosk-quiz-next').style.display = 'inline-block';
-        quizRevealTimeout = setTimeout(() => { overlay.remove(); advanceItem(); }, 30000);
+        quizRevealTimeout = setTimeout(() => { overlay.remove(); advanceItem(); }, 60000);
       }
     }, 1000);
   }
