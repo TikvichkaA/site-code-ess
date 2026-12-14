@@ -150,6 +150,19 @@ body.kiosk-active #kiosk-bar { display: flex; }
 }
 .kiosk-pause-btn:hover { background: rgba(255,255,255,0.22); }
 
+.kiosk-tts-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+}
+.kiosk-tts-btn:hover { background: rgba(255,255,255,0.18); }
+
 /* ---- Fullscreen overlay base ---- */
 .kiosk-overlay {
     position: fixed;

@@ -24,6 +24,81 @@
   const slides = document.querySelectorAll('.slide');
 
   /* ------------------------------------------------------------------ */
+  /*  TTS — Narration vocale (Web Speech API)                            */
+  /* ------------------------------------------------------------------ */
+  const tts = (() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return { speak(){}, stop(){}, pause(){}, resume(){}, setBtn(){}, extractText(){ return ''; } };
+
+    let enabled = localStorage.getItem('kiosk-tts') !== 'off';
+    let fr = null, btn = null;
+
+    function loadVoice() {
+      const v = synth.getVoices();
+      fr = v.find(x => x.lang === 'fr-FR' && x.localService)
+        || v.find(x => x.lang.startsWith('fr') && x.localService)
+        || v.find(x => x.lang.startsWith('fr'))
+        || null;
+    }
+    loadVoice();
+    if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoice;
+
+    function speak(text, rate) {
+      if (!enabled || !text) return;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, ' ').trim());
+      u.lang  = 'fr-FR';
+      u.rate  = rate || 0.88;
+      u.pitch = 1;
+      if (fr) u.voice = fr;
+      synth.speak(u);
+    }
+
+    /* Chain: speak array of strings sequentially */
+    function chain(texts, rate) {
+      if (!enabled || !texts.length) return;
+      synth.cancel();
+      texts.forEach(text => {
+        if (!text) return;
+        const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, ' ').trim());
+        u.lang  = 'fr-FR';
+        u.rate  = rate || 0.88;
+        u.pitch = 1;
+        if (fr) u.voice = fr;
+        synth.speak(u);
+      });
+    }
+
+    function extractText(el) {
+      if (!el) return '';
+      const c = el.cloneNode(true);
+      c.querySelectorAll('.pres-controls,.slide-counter,.pres-progress,.pres-progress-fill,img,svg,canvas,.img-placeholder,[aria-hidden="true"]').forEach(n => n.remove());
+      return (c.innerText || c.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function stop()   { synth.cancel(); }
+    function pause()  { if (synth.speaking) synth.pause(); }
+    function resume() { if (synth.paused)   synth.resume(); }
+
+    function toggle() {
+      enabled = !enabled;
+      localStorage.setItem('kiosk-tts', enabled ? 'on' : 'off');
+      if (!enabled) stop();
+      refreshBtn();
+    }
+
+    function refreshBtn() {
+      if (!btn) return;
+      btn.textContent = enabled ? '🔊' : '🔇';
+      btn.title = enabled ? 'Désactiver la narration vocale' : 'Activer la narration vocale';
+    }
+
+    function setBtn(el) { btn = el; refreshBtn(); btn.addEventListener('click', toggle); }
+
+    return { speak, chain, stop, pause, resume, setBtn, extractText };
+  })();
+
+  /* ------------------------------------------------------------------ */
   /*  DOM refs                                                            */
   /* ------------------------------------------------------------------ */
   let bar, timerFill, timerText, unitBadge, itemLabel,
@@ -65,6 +140,7 @@
         <span class="kiosk-progress-text" id="kiosk-progress-text"></span>
         <button class="kiosk-prev-btn" id="kiosk-prev-btn" title="Revenir en arrière">⏮</button>
         <button class="kiosk-skip-btn" id="kiosk-skip-btn" title="Passer au suivant">⏭</button>
+        <button class="kiosk-tts-btn"  id="kiosk-tts-btn"  title="Narration vocale">🔊</button>
         <button class="kiosk-pause-btn" id="kiosk-pause-btn" title="Pause (Échap)">⏸</button>
       </div>
     `;
@@ -80,6 +156,7 @@
     pauseBtn     = document.getElementById('kiosk-pause-btn');
     skipBtn      = document.getElementById('kiosk-skip-btn');
     prevBtn      = document.getElementById('kiosk-prev-btn');
+    tts.setBtn(document.getElementById('kiosk-tts-btn'));
 
     pauseOverlay = document.createElement('div');
     pauseOverlay.className = 'kiosk-overlay kiosk-pause-overlay';
@@ -303,6 +380,7 @@
   }
 
   function advanceItem() {
+    tts.stop();
     currentIdx++;
     playCurrentItem();
   }
@@ -311,11 +389,16 @@
   function playSlide(item) {
     slides.forEach((s, i) => s.classList.toggle('active', i === item.slide_index));
     history.replaceState(null, '', '#' + (item.slide_index + 1));
+    tts.speak(tts.extractText(slides[item.slide_index]));
     startCountdown(item.duration);
   }
 
   /* ---- Breaks ---- */
   function playBreak(item) {
+    const mins = Math.round(item.duration / 60);
+    tts.speak(item.duration >= 3000
+      ? 'Pause déjeuner. Reprise dans ' + mins + ' minutes.'
+      : 'Pause de ' + mins + ' minutes. Reprise automatique.');
     const overlay = document.createElement('div');
     overlay.className = 'kiosk-overlay kiosk-break-overlay';
     overlay.id = 'kiosk-break-overlay';
@@ -340,6 +423,7 @@
     const questions = pool.sort(() => Math.random() - 0.5).slice(0, 5);
     const delay     = item.reveal_delay ?? script.config?.quiz_reveal_delay ?? 30;
 
+    tts.speak(item.label + '. Prenez le temps de réfléchir aux ' + questions.length + ' questions à l\'écran avant la révélation des réponses.');
     const overlay = document.createElement('div');
     overlay.className = 'kiosk-overlay kiosk-quiz-overlay';
     overlay.id = 'kiosk-quiz-overlay';
@@ -392,17 +476,22 @@
   }
 
   function revealQuizAnswers(overlay, questions) {
+    const lines = ['Révélation des réponses.'];
     overlay.querySelectorAll('.kiosk-quiz-q').forEach((qEl, i) => {
       const correct = parseInt(qEl.dataset.correct ?? 0);
       qEl.querySelectorAll('.kiosk-quiz-opt').forEach((opt, j) => {
         if (j === correct) opt.classList.add('correct');
       });
       document.getElementById('kiosk-exp-' + i)?.classList.add('visible');
+      const q = questions[i];
+      if (q) lines.push('Question ' + (i + 1) + ' : ' + (q.options?.[q.correct ?? 0] || '') + '. ' + (q.explanation || q.feedback || ''));
     });
+    tts.chain(lines);
   }
 
   /* ---- Videos ---- */
   function playVideo(item) {
+    tts.speak('Vidéo : ' + (item.title || item.label) + '. Durée approximative : ' + Math.round(item.duration / 60) + ' minutes.');
     const overlay = document.createElement('div');
     overlay.className = 'kiosk-overlay kiosk-video-overlay';
     overlay.id = 'kiosk-video-overlay';
@@ -474,6 +563,7 @@
       const prev = document.getElementById('kiosk-mod-prev');
       const next = document.getElementById('kiosk-mod-next');
       if (info) info.textContent = 'Section ' + (secIdx + 1) + ' / ' + sections.length + ' — ' + (item.label || '');
+      tts.speak('Section ' + (secIdx + 1) + ' sur ' + sections.length + ' : ' + (sections[secIdx]?.textContent || '').trim());
       if (prev) prev.disabled = secIdx === 0;
       if (next) next.textContent = secIdx === sections.length - 1 ? '✓ Terminer' : 'Suiv. ›';
       startCountdown(dur, false, function () {
@@ -524,6 +614,7 @@
     clearInterval(tickInterval);
     const label   = item?.label   || 'Module terminé';
     const nextDay = item?.next_day || '';
+    tts.speak(label + (nextDay ? '. ' + nextDay : ''));
     const overlay = document.createElement('div');
     overlay.className = 'kiosk-overlay kiosk-endday-overlay';
     overlay.innerHTML = `
@@ -598,12 +689,14 @@
     paused = !paused;
     document.body.classList.toggle('kiosk-paused', paused);
     if (pauseBtn) pauseBtn.textContent = paused ? '▶' : '⏸';
+    paused ? tts.pause() : tts.resume();
   }
 
   /* ------------------------------------------------------------------ */
   /*  Helpers                                                             */
   /* ------------------------------------------------------------------ */
   function clearOverlays() {
+    tts.stop();
     ['kiosk-break-overlay', 'kiosk-quiz-overlay', 'kiosk-video-overlay', 'kiosk-endday-overlay', 'kiosk-module-overlay']
       .forEach(id => document.getElementById(id)?.remove());
   }
